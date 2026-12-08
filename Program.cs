@@ -5,20 +5,17 @@ using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
 using MusicHubMVC.Models;
 
-var caminhoEnv = Path.Combine(Directory.GetCurrentDirectory(), ".env");
-if(File.Exists(caminhoEnv))
-{
-    Env.Load(caminhoEnv);
-}
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 builder.Services.AddControllersWithViews();
 
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<AppDbContext>(options => 
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("ConexaoPadrao")
+    )
+);
 
 //*Configura a autenticação utilizando cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
