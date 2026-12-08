@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicHub — @ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/favoritas.css">
+    <link rel="stylesheet" href="~/css/sidebarComlogin.css">
+    <link rel="shortcut icon" href="~/img/Logo1.svg">
+
+</head>
+
+<body>
+
+        <header class="barra-navegacao">
+    <div class="conteiner conteudo-navegacao">
+      <div class="esquerda-navegacao">
+        <a href="inicio.html" class="titulo-secao-nav">Sua música</a>
+
+        <nav class="links-navegacao">
+          <a asp-controller="Home" asp-action="Index">Início</a>
+          <a href="index.html">Explorar</a>
+          <a asp-controller="Playlists" asp-action="Index">Playlists</a>
+          <a asp-controller="Favoritas" asp-action="Index" class="ativo">Favoritas</a>
+        </nav>
+      </div>
+
+      <div class="direita-navegacao">
+        <span class="selo-gratuito">100% gratuita</span>
+
+        <a asp-controller="Perfil" asp-action="Index" class="perfil-topo">
+          <img src="~/img/fotoMoco.png" alt="Rafael Costa" class="avatar-topo">
+          <div class="info-topo">
+            <strong>Rafael Costa</strong>
+            <span>Meu perfil</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <div class="conteiner">
+      <!-- Caminho de Navegação (Breadcrumb) -->
+      <nav class="caminho-navegacao" aria-label="Localização">
+        <a href="inicio.html">Sua biblioteca</a>
+        <span>/</span>
+        <span class="atual">Favoritas</span>
+      </nav>
+
+        @RenderBody()
+
+    </main>
+
+    
+
+
+    <script src="~/js/sidebar.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

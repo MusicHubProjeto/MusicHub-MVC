@@ -1,0 +1,210 @@
+@{
+  Layout = "_LayoutFavoritas";
+  ViewData["Title"] = "Favoritas";
+}
+
+<main>
+  <section class="banner-favoritas">
+    <div class="capa-favoritas">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+
+    <div class="info-banner-favoritas">
+      <span class="etiqueta-colecao">SUA COLEÇÃO</span>
+      <h1>Músicas Favoritadas</h1>
+      <p class="descricao-colecao">As músicas que você curtiu, sempre por perto.</p>
+      <p class="meta-colecao">Rafael Costa &bull; 7 músicas &bull; 25 min 14 s</p>
+    </div>
+  </section>
+
+  <!-- Barra de Ações (Tocar Tudo e Ordenação) -->
+  <section class="barra-acoes-lista">
+    <div class="esquerda-acoes">
+      <button type="button" class="botao-tocar-tudo">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <span>Tocar Tudo</span>
+      </button>
+
+      <span class="legenda-acoes">Suas favoritas em um só lugar.</span>
+    </div>
+
+    <div class="seletor-ordenacao">
+      <select aria-label="Ordenar músicas favoritadas">
+        <option value="recentes" selected>Adicionadas recentemente</option>
+        <option value="antigas">Adicionadas há mais tempo</option>
+        <option value="titulo">Título (A–Z)</option>
+        <option value="artista">Artista (A–Z)</option>
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Tabela de Músicas Favoritadas -->
+  <section class="secao-tabela">
+    <div class="tabela-musicas">
+      <div class="cabecalho-tabela">
+        <span>#</span>
+        <span>MÚSICA</span>
+        <span>ARTISTA</span>
+        <span>DURAÇÃO</span>
+        <span class="alinhar-direita">FAVORITOS</span>
+      </div>
+
+      <!-- Música 1 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">1</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80"
+               alt="Entre órbitas">
+          <div class="texto-musica">
+            <strong>Entre órbitas</strong>
+            <span>Entre órbitas</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Luna Martins</div>
+        <div class="coluna-duracao">3:48</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 2 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">2</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=120&q=80"
+               alt="Dias de sol">
+          <div class="texto-musica">
+            <strong>Dias de sol</strong>
+            <span>Dias de sol</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Theo Costa</div>
+        <div class="coluna-duracao">3:12</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 3 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">3</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=120&q=80"
+               alt="Cidade azul">
+          <div class="texto-musica">
+            <strong>Cidade azul</strong>
+            <span>Cidade azul</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Luna Martins</div>
+        <div class="coluna-duracao">4:05</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 4 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">4</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=120&q=80"
+               alt="Raízes">
+          <div class="texto-musica">
+            <strong>Raízes</strong>
+            <span>Raízes</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Maya Santos</div>
+        <div class="coluna-duracao">2:57</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 5 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">5</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80"
+               alt="Depois da meia-noite">
+          <div class="texto-musica">
+            <strong>Depois da meia-noite</strong>
+            <span>Entre órbitas</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Luna Martins</div>
+        <div class="coluna-duracao">3:36</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 6 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">6</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=120&q=80"
+               alt="Horizonte">
+          <div class="texto-musica">
+            <strong>Horizonte</strong>
+            <span>Dias de sol</span>
+          </div>
+        </div>
+        <div class="coluna-artista">Theo Costa</div>
+        <div class="coluna-duracao">4:12</div>
+        <div class="coluna-favoritos">
+          <span class="coracao-roxo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <button type="button" class="botao-remover">Remover</button>
+        </div>
+      </div>
+
+      <!-- Música 7 -->
+      <div class="linha-musica">
+        <span class="numero-faixa">7</span>
+        <div class="coluna-musica">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=120&q=80"
+               alt="Florescer">
+          <div class="texto-musica">AA

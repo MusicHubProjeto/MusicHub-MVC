@@ -1,9 +1,163 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    Layout = "_LayoutHome";      // se você usou o _Layout.cshtml, apague esta linha
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    <a asp-controller="Account" asp-action="Index">Login</a>
-</div>
+@* COLE AQUI, do seu HTML, tudo isto na ordem: *@
+@*   <nav class="abas-navegacao"> ... </nav>                        *@
+<main>
+<nav class="abas-navegacao" aria-label="Navegação principal">
+      <a asp-controller="Home" asp-action="Index" class="aba-item ativo">Início</a>
+      <a href="index.html" class="aba-item">Explorar</a>
+      <a asp-controller="Playlists" asp-action="Index" class="aba-item">Playlists</a>
+      <a asp-controller="Favoritas" asp-action="Index" class="aba-item">Favoritas</a>
+    </nav>
+
+@*   <section class="banner-destaque"> ... </section>               *@
+
+ <section class="banner-destaque">
+      <div class="texto-banner">
+        <span class="selo-banner">FEITO PARA O SEU MOMENTO</span>
+        <h1>Encontre sua<br>nova frequência.</h1>
+        <p>Dê play em descobertas que combinam com você.</p>
+      </div>
+
+      <div class="acao-banner">
+        <button type="button" class="botao-ouvir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Ouvir agora</span>
+        </button>
+      </div>
+
+      <div class="imagem-banner">
+        <img src="~/img/cantor5.png" alt="Descobertas musicais">
+      </div>
+    </section>
+
+
+@*   <section class="secao-dashboard"> ... Tocados recentemente     *@
+
+ <section class="secao-dashboard">
+      <h2 class="saudacao">Boa tarde, Ana</h2>
+
+      <div class="cabecalho-bloco">
+        <h3>Tocados recentemente</h3>
+        <a asp-controller="Playlists" asp-action="Index" class="link-ver-tudo">Ver tudo</a>
+      </div>
+
+      <div class="grade-recentes">
+        <article class="cartao-horizontal">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80" alt="Depois da meia-noite">
+          <div class="info-horizontal">
+            <h4>Depois da meia-noite</h4>
+            <p>Playlist &bull; MusicHub</p>
+          </div>
+        </article>
+
+        <article class="cartao-horizontal">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=200&q=80" alt="Sol de domingo">
+          <div class="info-horizontal">
+            <h4>Sol de domingo</h4>
+            <p>Playlist &bull; MusicHub</p>
+          </div>
+        </article>
+
+        <article class="cartao-horizontal">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80" alt="Frequência urbana">
+          <div class="info-horizontal">
+            <h4>Frequência urbana</h4>
+            <p>Playlist &bull; MusicHub</p>
+          </div>
+        </article>
+
+        <article class="cartao-horizontal">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=200&q=80" alt="Modo foco">
+          <div class="info-horizontal">
+            <h4>Modo foco</h4>
+            <p>Playlist &bull; MusicHub</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+@*   <section class="secao-dashboard"> ... Lançamentos              *@
+
+ <section class="secao-dashboard">
+      <div class="cabecalho-bloco">
+        <h2 class="titulo-secao">Lançamentos que merecem o play</h2>
+        <a href="index.html" class="link-ver-tudo">Ver tudo</a>
+      </div>
+
+      <div class="grade-lancamentos">
+        <article class="cartao-album">
+          <div class="capa-album">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Dias de sol">
+          </div>
+          <h4>Dias de sol</h4>
+          <p>Zé Neto &amp; Cristiano &bull; Single</p>
+        </article>
+
+        <article class="cartao-album">
+          <div class="capa-album">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80" alt="Cidade azul">
+          </div>
+          <h4>Cidade azul</h4>
+          <p>Beyoncé &bull; Álbum</p>
+        </article>
+
+        <article class="cartao-album">
+          <div class="capa-album">
+            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=500&q=80" alt="Raízes">
+          </div>
+          <h4>Raízes</h4>
+          <p>Anitta &bull; EP</p>
+        </article>
+
+        <article class="cartao-album">
+          <div class="capa-album">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Entre órbitas">
+          </div>
+          <h4>Entre órbitas</h4>
+          <p>Rihanna &bull; Álbum</p>
+        </article>
+      </div>
+    </section>
+
+
+@*   <section class="secao-dashboard secao-ultima"> ... Artistas    *@
+
+<section class="secao-dashboard secao-ultima">
+      <div class="cabecalho-bloco">
+        <h2 class="titulo-secao">Artistas recomendados</h2>
+      </div>
+
+      <div class="grade-artistas">
+        <div class="item-artista">
+          <img src="~/img/cantor1.png" alt="Zé Neto & Cristiano" class="foto-artista">
+          <div class="info-artista">
+            <h4>Zé Neto &amp; Cristiano</h4>
+            <p>Sertanejo</p>
+          </div>
+        </div>
+
+        <div class="item-artista">
+          <img src="~/img/cantor2.png" alt="Beyoncé" class="foto-artista">
+          <div class="info-artista">
+            <h4>Beyoncé</h4>
+            <p>Pop &amp; R&amp;B</p>
+          </div>
+        </div>
+
+        <div class="item-artista">
+          <img src="~/img/cantor3.png" alt="Anitta" class="foto-artista">
+          <div class="info-artista">
+            <h4>Anitta</h4>
+            <p>Pop &amp; Funk</p>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
