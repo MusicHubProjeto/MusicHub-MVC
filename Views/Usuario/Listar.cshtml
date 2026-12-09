@@ -1,0 +1,345 @@
+@model List<MusicHubMVC.Models.Usuario>
+@using System.Globalization
+
+@{
+    Layout = null;
+    ViewData["Title"] = "MusicHub Admin — Usuários";
+
+    var ptBR = new CultureInfo("pt-BR");
+    string statusAtual = ViewBag.Status as string ?? "todos";
+    string buscaAtual = ViewBag.Busca as string ?? "";
+
+    int paginaAtual = ViewBag.PaginaAtual ?? 1;
+    int totalPaginas = ViewBag.TotalPaginas ?? 1;
+    int totalFiltrado = ViewBag.TotalFiltrado ?? 0;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/CSS/listar-usuario.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <aside class="barra-lateral-admin" id="barra-lateral-admin">
+
+        <button type="button" class="botao-toggle-aside" id="toggle-aside" aria-label="Abrir ou fechar menu lateral"
+                title="Recolher/Expandir menu">
+            &#10094;
+        </button>
+
+        <div class="topo-aside">
+            <a asp-controller="Admin" asp-action="Inicio" class="marca-admin">
+                <img src="~/ImgsAdministrador/Logo MusicHub 4 (1).svg" alt="Logo MusicHub" class="icone-marca">
+                <span>MusicHub</span>
+            </a>
+
+            <span class="subtitulo-workspace">ADMIN WORKSPACE</span>
+        </div>
+
+        <div class="grupo-menu-admin">
+            <span class="etiqueta-grupo">GERENCIAR</span>
+
+            <nav class="menu-admin">
+
+                <a asp-controller="Admin" asp-action="Inicio" class="item-menu">
+                    <span>Início</span>
+                </a>
+
+                <a asp-controller="Usuario" asp-action="Listar" class="item-menu ativo">
+                    <span>Usuários</span>
+                </a>
+
+                <a asp-controller="Musica" asp-action="Listar" class="item-menu">
+                    <span>Músicas</span>
+                </a>
+
+                <a asp-controller="Artista" asp-action="Listar" class="item-menu">
+                    <span>Artistas</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="rodape-aside">
+
+            <a asp-controller="Home" asp-action="Index" class="item-rodape-aside">
+                <span>Voltar ao MusicHub</span>
+            </a>
+
+            <a asp-controller="Conta" asp-action="Login" class="item-rodape-aside">
+                <span>Sair da conta</span>
+            </a>
+
+        </div>
+    </aside>
+
+    <div class="area-principal">
+
+        <header class="barra-topo-admin">
+
+            <span class="titulo-painel">Painel administrativo</span>
+
+            <div class="direita-topo-admin">
+
+                <button type="button" class="botao-notificacao">
+                    Notificações
+                </button>
+
+                <a asp-controller="Conta" asp-action="Perfil" class="perfil-admin">
+                    <img src="~/ImgsAdministrador/perfil.jpg" alt="Rafael Costa" class="avatar-admin">
+
+                    <div class="info-perfil-admin">
+                        <strong>Rafael Costa</strong>
+                        <span>Administrador</span>
+                    </div>
+                </a>
+
+            </div>
+        </header>
+
+        <main class="conteudo-admin">
+
+            <nav class="caminho-navegacao" aria-label="Localização">
+                <a asp-controller="Admin" asp-action="Inicio">Admin</a>
+                <span>/</span>
+                <span class="atual">Usuários</span>
+            </nav>
+
+            <section class="cabecalho-usuarios">
+
+                <div>
+                    <h1>Usuários</h1>
+                    <p>Gerencie as contas e o acesso à plataforma.</p>
+                </div>
+
+                <a asp-controller="Usuario" asp-action="Novo" class="botao-novo-usuario">
+                    <span>+</span>
+                    <span>Novo usuário</span>
+                </a>
+
+            </section>
+
+            <!-- Métricas -->
+            <section class="grade-metricas">
+
+                <article class="cartao-metrica">
+                    <div class="topo-metrica">
+                        <span>Total de usuários</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @(((int)(ViewBag.Total ?? 0)).ToString("N0", ptBR))
+                    </strong>
+                </article>
+
+                <article class="cartao-metrica">
+                    <div class="topo-metrica">
+                        <span>Usuários ativos</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @(((int)(ViewBag.Ativos ?? 0)).ToString("N0", ptBR))
+                    </strong>
+                </article>
+
+                <article class="cartao-metrica">
+                    <div class="topo-metrica">
+                        <span>Usuários inativos</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @(((int)(ViewBag.Inativos ?? 0)).ToString("N0", ptBR))
+                    </strong>
+                </article>
+
+            </section>
+
+            <!-- Pesquisa e filtros -->
+            <form method="get" asp-controller="Usuario" asp-action="Listar" class="barra-ferramentas">
+
+                <div class="campo-pesquisa">
+
+                    <input type="text" name="busca" value="@buscaAtual" placeholder="Buscar por nome ou e-mail">
+
+                    <button type="submit">
+                        Pesquisar
+                    </button>
+
+                </div>
+
+                <div class="seletor-status">
+
+                    <select name="status" aria-label="Filtrar por status" onchange="this.form.submit()">
+
+                        @if (statusAtual == "todos")
+                        {
+                            <option value="todos" selected>Todos</option>
+                        }
+                        else
+                        {
+                            <option value="todos">Todos</option>
+                        }
+
+                        @if (statusAtual == "ativos")
+                        {
+                            <option value="ativos" selected>Ativos</option>
+                        }
+                        else
+                        {
+                            <option value="ativos">Ativos</option>
+                        }
+
+                        @if (statusAtual == "inativos")
+                        {
+                            <option value="inativos" selected>Inativos</option>
+                        }
+                        else
+                        {
+                            <option value="inativos">Inativos</option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <button type="button" class="botao-filtros">
+                    Filtros
+                </button>
+
+            </form>
+
+            <!-- Tabela -->
+            <section class="cartao-tabela">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Cadastro</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var usuario in Model)
+                            {
+                                <tr>
+                                    <td>@usuario.Nome</td>
+
+                                    <td>@usuario.Email</td>
+
+                                    <td>
+                                        @usuario.DataCadastro.ToString("dd/MM/yyyy", ptBR)
+                                    </td>
+
+                                    <td>
+                                        @if (usuario.InativarUsuario)
+                                        {
+                                            <span>Inativo</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Ativo</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4">
+                                    Nenhum usuário encontrado.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <!-- Rodapé e paginação -->
+            <div class="rodape-tabela">
+
+                <span class="contagem-resultados">
+                    Mostrando @Model?.Count de
+                    @totalFiltrado usuários
+                </span>
+
+                <div class="paginacao">
+
+                    <!-- Página anterior -->
+                    @if (paginaAtual > 1)
+                    {
+                        <a asp-controller="Usuario" asp-action="Listar" asp-route-page="@(paginaAtual - 1)"
+                           asp-route-busca="@buscaAtual" asp-route-status="@statusAtual" class="pagina-seta">
+                            &lsaquo;
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="pagina-seta" disabled>
+                            &lsaquo;
+                        </button>
+                    }
+
+                    <!-- Números das páginas -->
+                    @for (int i = 1; i <= totalPaginas; i++)
+                    {
+                        if (i == paginaAtual)
+                        {
+                            <span class="pagina-numero ativa">
+                                @i
+                            </span>
+                        }
+                        else
+                        {
+                            <a asp-controller="Usuario" asp-action="Listar" asp-route-page="@i" asp-route-busca="@buscaAtual"
+                               asp-route-status="@statusAtual" class="pagina-numero">
+                                @i
+                            </a>
+                        }
+                    }
+
+                    <!-- Próxima página -->
+                    @if (paginaAtual < totalPaginas)
+                    {
+                        <a asp-controller="Usuario" asp-action="Listar" asp-route-page="@(paginaAtual + 1)"
+                           asp-route-busca="@buscaAtual" asp-route-status="@statusAtual" class="pagina-seta">
+                            &rsaquo;
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="pagina-seta" disabled>
+                            &rsaquo;
+                        </button>
+                    }
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="~/js/listar-usuario.js" asp-append-version="true"></script>
+
+</body>
+
+</html>
