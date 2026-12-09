@@ -12,6 +12,9 @@
     int paginaAtual = ViewBag.PaginaAtual ?? 1;
     int totalPaginas = ViewBag.TotalPaginas ?? 1;
     int totalFiltrado = ViewBag.TotalFiltrado ?? 0;
+
+    string adminNome = ViewBag.AdminNome as string ?? "Administrador";
+    string adminFoto = ViewBag.AdminFoto as string ?? Url.Content("~/img/Perfil de Rafael.png");
 }
 
 <!DOCTYPE html>
@@ -37,7 +40,7 @@
 
         <div class="topo-aside">
             <a asp-controller="Admin" asp-action="Inicio" class="marca-admin">
-                <img src="~/ImgsAdministrador/Logo MusicHub 4 (1).svg" alt="Logo MusicHub" class="icone-marca">
+                <img src="~/img/Logo MusicHub 4 (3).svg" alt="Logo MusicHub" class="icone-marca">
                 <span>MusicHub</span>
             </a>
 
@@ -94,10 +97,10 @@
                 </button>
 
                 <a asp-controller="Conta" asp-action="Perfil" class="perfil-admin">
-                    <img src="~/ImgsAdministrador/perfil.jpg" alt="Rafael Costa" class="avatar-admin">
+                    <img src="@adminFoto" alt="@adminNome" class="avatar-admin">
 
                     <div class="info-perfil-admin">
-                        <strong>Rafael Costa</strong>
+                        <strong>@adminNome</strong>
                         <span>Administrador</span>
                     </div>
                 </a>

@@ -3,6 +3,9 @@
     Layout = null;
     bool estaInativo = Model.Status == "inativo";
     string tipoDescricao = Model.Tipo == "A" ? "Administrador" : "Ouvinte";
+
+    string adminNome = ViewBag.AdminNome as string ?? "Administrador";
+    string adminFoto = ViewBag.AdminFoto as string ?? Url.Content("~/img/Perfil de Rafael.png");
 }
 
 <!DOCTYPE html>
@@ -14,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="~/css/editar-usuario.css">
+  <link rel="stylesheet" href="~/css/editar-usuario.css" asp-append-version="true">
 </head>
 <body id="topo">
 
@@ -25,7 +28,7 @@
     </button>
 
     <div class="topo-aside">
-      <a asp-controller="Usuario" asp-action="Listar" class="marca-admin">
+      <a asp-controller="Admin" asp-action="Inicio" class="marca-admin">
         <img src="~/img/Logo MusicHub 4 (3).svg" alt="Logo MusicHub" class="icone-marca">
         <span>MusicHub</span>
       </a>
@@ -36,6 +39,14 @@
       <span class="etiqueta-grupo">GERENCIAR</span>
 
       <nav class="menu-admin">
+        <a asp-controller="Admin" asp-action="Inicio" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Início</span>
+        </a>
+
         <a asp-controller="Usuario" asp-action="Listar" class="item-menu ativo">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -46,7 +57,7 @@
           <span>Usuários</span>
         </a>
 
-        <a asp-controller="Musicas" asp-action="Index" class="item-menu">
+        <a asp-controller="Musica" asp-action="Listar" class="item-menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M9 18V5l12-2v13"/>
             <circle cx="6" cy="18" r="3"/>
@@ -55,7 +66,7 @@
           <span>Músicas</span>
         </a>
 
-        <a asp-controller="Artistas" asp-action="Index" class="item-menu">
+        <a asp-controller="Artista" asp-action="Listar" class="item-menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
@@ -67,7 +78,7 @@
     </div>
 
     <div class="rodape-aside">
-      <a href="/" class="item-rodape-aside">
+      <a asp-controller="Home" asp-action="Index" class="item-rodape-aside">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M19 12H5"/>
           <path d="M12 19l-7-7 7-7"/>
@@ -75,7 +86,7 @@
         <span>Voltar ao MusicHub</span>
       </a>
 
-      <a asp-controller="Auth" asp-action="Logout" class="item-rodape-aside">
+      <a asp-controller="Conta" asp-action="Login" class="item-rodape-aside">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
           <polyline points="16 17 21 12 16 7"/>
@@ -100,10 +111,10 @@
           </svg>
         </button>
 
-        <a href="#" class="perfil-admin">
-          <img src="~/img/Perfil de Rafael.png" alt="Rafael Costa" class="avatar-admin">
+        <a asp-controller="Conta" asp-action="Perfil" class="perfil-admin">
+          <img src="@adminFoto" alt="@adminNome" class="avatar-admin">
           <div class="info-perfil-admin">
-            <strong>Rafael Costa</strong>
+            <strong>@adminNome</strong>
             <span>Administrador</span>
           </div>
         </a>
@@ -113,14 +124,14 @@
     <main class="conteudo-admin">
       <!-- Caminho de Navegação -->
       <nav class="caminho-navegacao" aria-label="Localização">
-        <a asp-controller="Usuario" asp-action="Listar">Admin</a>
+        <a asp-controller="Admin" asp-action="Inicio">Admin</a>
         <span>/</span>
         <a asp-controller="Usuario" asp-action="Listar">Usuários</a>
         <span>/</span>
         <span class="atual">Editar usuário</span>
       </nav>
 
-   
+      <!-- Link Voltar -->
       <a asp-controller="Usuario" asp-action="Listar" class="link-voltar">
         <span>&larr;</span>
         <span>Voltar para usuários</span>
@@ -253,6 +264,6 @@
     </main>
   </div>
 
-  <script src="~/js/editar-usuario.js"></script>
+  <script src="~/js/editar-usuario.js" asp-append-version="true"></script>
 </body>
 </html>
