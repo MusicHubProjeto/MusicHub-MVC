@@ -1,0 +1,306 @@
+@model MusicHubMVC.ViewModels.EditarMusicaViewModel
+@{
+    Layout = null;
+    bool estaInativo = Model.Status == "inativo";
+
+    string adminNome = ViewBag.AdminNome as string ?? "Administrador";
+    string adminFoto = ViewBag.AdminFoto as string ?? Url.Content("~/img/Perfil de Rafael.png");
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub Admin — Editar música</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/editar-musica.css" asp-append-version="true">
+</head>
+<body id="topo">
+
+  <!-- Barra Lateral Administrativa -->
+  <aside class="barra-lateral-admin" id="barra-lateral-admin">
+    <button type="button" class="botao-toggle-aside" id="toggle-aside" aria-label="Abrir ou fechar menu lateral" title="Recolher/Expandir menu">
+      &#10094;
+    </button>
+
+    <div class="topo-aside">
+      <a asp-controller="Admin" asp-action="Inicio" class="marca-admin">
+        <img src="~/img/Logo MusicHub 4 (3).svg" alt="Logo MusicHub" class="icone-marca">
+        <span>MusicHub</span>
+      </a>
+      <span class="subtitulo-workspace">ADMIN WORKSPACE</span>
+    </div>
+
+    <div class="grupo-menu-admin">
+      <span class="etiqueta-grupo">GERENCIAR</span>
+
+      <nav class="menu-admin">
+        <a asp-controller="Admin" asp-action="Inicio" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Início</span>
+        </a>
+
+        <a asp-controller="Usuario" asp-action="Listar" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Usuários</span>
+        </a>
+
+        <a asp-controller="Musica" asp-action="Listar" class="item-menu ativo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span>Músicas</span>
+        </a>
+
+        <a asp-controller="Artista" asp-action="Listar" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span>Artistas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="rodape-aside">
+      <a asp-controller="Home" asp-action="Index" class="item-rodape-aside">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Voltar ao MusicHub</span>
+      </a>
+
+      <a asp-controller="Conta" asp-action="Login" class="item-rodape-aside">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Sair da conta</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Área Principal -->
+  <div class="area-principal">
+    <!-- Barra Superior -->
+    <header class="barra-topo-admin">
+      <span class="titulo-painel">Painel administrativo</span>
+
+      <div class="direita-topo-admin">
+        <button type="button" class="botao-notificacao" aria-label="Notificações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <a asp-controller="Conta" asp-action="Perfil" class="perfil-admin">
+          <img src="@adminFoto" alt="@adminNome" class="avatar-admin">
+          <div class="info-perfil-admin">
+            <strong>@adminNome</strong>
+            <span>Administrador</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="conteudo-admin">
+      <!-- Caminho de Navegação -->
+      <nav class="caminho-navegacao" aria-label="Localização">
+        <a asp-controller="Admin" asp-action="Inicio">Admin</a>
+        <span>/</span>
+        <a asp-controller="Musica" asp-action="Listar">Músicas</a>
+        <span>/</span>
+        <span class="atual">Editar música</span>
+      </nav>
+
+      <!-- Link Voltar -->
+      <a asp-controller="Musica" asp-action="Listar" class="link-voltar">
+        <span>&larr;</span>
+        <span>Voltar para músicas</span>
+      </a>
+
+      <!-- Cabeçalho da Página -->
+      <header class="cabecalho-pagina">
+        <h1>Editar música</h1>
+        <p>Atualize os metadados, artista principal, gênero e status da faixa.</p>
+      </header>
+
+      <!-- Mensagens de Retorno -->
+      @if (ViewBag.Erro != null)
+      {
+        <p style="color: #ff4d4d; margin-bottom: 16px; font-weight: 500;">@ViewBag.Erro</p>
+      }
+      @if (TempData["Erro"] != null)
+      {
+        <p style="color: #ff4d4d; margin-bottom: 16px; font-weight: 500;">@TempData["Erro"]</p>
+      }
+      @if (TempData["Sucesso"] != null)
+      {
+        <p style="color: #2ecc71; margin-bottom: 16px; font-weight: 500;">@TempData["Sucesso"]</p>
+      }
+
+      <!-- Formulário Principal em Duas Colunas -->
+      <form asp-controller="Musica" asp-action="Editar" asp-route-id="@Model.IdMusica" method="post" class="grade-edicao-musica" id="form-editar-musica">
+        @Html.AntiForgeryToken()
+
+        <!-- Coluna Esquerda -->
+        <div class="coluna-esquerda">
+          <section class="cartao-bloco">
+            <div class="topo-cartao-bloco">
+              <h2>Informações da faixa</h2>
+              <span class="badge-id-musica">ID: MUS-@Model.IdMusica.ToString("D3")</span>
+            </div>
+
+            <div class="grupo-campo">
+              <label asp-for="Titulo">Título da música <span>*</span></label>
+              <input asp-for="Titulo" id="titulo-musica" required>
+              <span asp-validation-for="Titulo" style="color: #ff4d4d; font-size: 0.76rem;"></span>
+            </div>
+
+            <div class="grade-dois-campos">
+              <div class="grupo-campo">
+                <label asp-for="IdArtistaPrincipal">Artista principal <span>*</span></label>
+                <div class="campo-select">
+                  <select asp-for="IdArtistaPrincipal" asp-items="Model.ArtistasDisponiveis" id="artista-musica" required>
+                    <option value="">Selecione um artista</option>
+                  </select>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </div>
+                <span asp-validation-for="IdArtistaPrincipal" style="color: #ff4d4d; font-size: 0.76rem;"></span>
+              </div>
+
+              <div class="grupo-campo">
+                <label asp-for="IdGenero">Gênero musical <span>*</span></label>
+                <div class="campo-select">
+                  <select asp-for="IdGenero" asp-items="Model.GenerosDisponiveis" id="genero-musica" required>
+                    <option value="">Selecione um gênero</option>
+                  </select>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </div>
+                <span asp-validation-for="IdGenero" style="color: #ff4d4d; font-size: 0.76rem;"></span>
+              </div>
+            </div>
+
+            <div class="grade-dois-campos">
+              <div class="grupo-campo">
+                <label asp-for="DuracaoSegundos">Duração (em segundos)</label>
+                <input asp-for="DuracaoSegundos" type="number" min="1" id="duracao-musica" placeholder="Ex: 215">
+                <span class="dica-campo" id="duracao-formatada"></span>
+                <span asp-validation-for="DuracaoSegundos" style="color: #ff4d4d; font-size: 0.76rem;"></span>
+              </div>
+
+              <div class="grupo-campo">
+                <label asp-for="Status">Status da faixa</label>
+                <div class="campo-select">
+                  <select asp-for="Status" id="status-musica">
+                    <option value="ativo">Ativo</option>
+                    <option value="inativo">Inativo</option>
+                  </select>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label asp-for="CaminhoArquivo">Caminho do arquivo / URL <span>*</span></label>
+              <input asp-for="CaminhoArquivo" id="caminho-musica" required placeholder="/audios/faixa.mp3">
+              <span asp-validation-for="CaminhoArquivo" style="color: #ff4d4d; font-size: 0.76rem;"></span>
+            </div>
+
+            <!-- Campos obrigatórios quando Inativar_Musica = 1 (CK_Musica_Inativacao) -->
+            <div id="bloco-inativacao" style="display: @(estaInativo ? "block" : "none"); margin-top: 18px;">
+              <div class="grupo-campo">
+                <label asp-for="MotivoInativacao">Motivo da inativação <span>*</span></label>
+                <input asp-for="MotivoInativacao" id="motivo-inativacao" placeholder="Ex: Direitos autorais em revisão">
+              </div>
+
+              <div class="grupo-campo">
+                <label asp-for="PrazoInativacao">Prazo da inativação <span>*</span></label>
+                <input asp-for="PrazoInativacao" type="date" id="prazo-inativacao" value="@(Model.PrazoInativacao?.ToString("yyyy-MM-dd"))">
+              </div>
+            </div>
+          </section>
+
+          <!-- Botões de Ação -->
+          <div class="barra-acoes-formulario">
+            <div class="grupo-botoes-acao">
+              <a asp-controller="Musica" asp-action="Listar" class="botao-cancelar">Cancelar</a>
+              <button type="submit" class="botao-salvar">Salvar alterações</button>
+            </div>
+            <span class="aviso-imediato">As alterações têm efeito imediato na plataforma.</span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita -->
+        <aside class="coluna-direita">
+          <!-- Cartão Resumo da Faixa -->
+          <section class="cartao-bloco">
+            <h2>Resumo da faixa</h2>
+
+            <div class="lista-resumo-musica">
+              <div class="item-resumo">
+                <span>Status atual</span>
+                <strong id="resumo-status-atual">@(estaInativo ? "Inativo" : "Ativo")</strong>
+              </div>
+              <div class="item-resumo">
+                <span>Em playlists</span>
+                <strong>@Model.TotalPlaylists</strong>
+              </div>
+              <div class="item-resumo">
+                <span>Favoritada por</span>
+                <strong>@Model.TotalFavoritos @(Model.TotalFavoritos == 1 ? "usuário" : "usuários")</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cartão Regras do Catálogo -->
+          <section class="cartao-bloco">
+            <h2>Arquivo e catálogo</h2>
+            <p class="texto-catalogo">
+              O caminho do arquivo deve ser único no catálogo. Ao inativar uma faixa, o motivo e o prazo são obrigatórios.
+            </p>
+          </section>
+        </aside>
+      </form>
+
+      <!-- Zona de Perigo (Exclusão) -->
+      <section class="cartao-zona-perigo">
+        <div class="info-zona-perigo">
+          <strong>Excluir música permanentemente</strong>
+          <p>Só é possível excluir músicas que não estejam em playlists ou favoritos.</p>
+        </div>
+
+        <form asp-controller="Musica" asp-action="Excluir" asp-route-id="@Model.IdMusica" method="post" id="form-excluir-musica">
+          @Html.AntiForgeryToken()
+          <button type="submit" class="botao-excluir-musica">Excluir música</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="~/js/editar-musica.js" asp-append-version="true"></script>
+</body>
+</html>
