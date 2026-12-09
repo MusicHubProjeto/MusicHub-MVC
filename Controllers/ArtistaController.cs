@@ -136,13 +136,16 @@ public class ArtistaController : Controller
 
     // GET: /Artista/Listar
     [HttpGet]
-    
+
     public async Task<IActionResult> Listar(
         string? busca,
         string? status,
         int pagina = 1)
     {
         int quantidadePorPagina = 20;
+
+        // Foto e nome do administrador (barra superior)
+        await CarregarPerfilAdminAsync();
 
         // Consulta inicial
         var consulta = _context.Artistas
@@ -186,6 +189,11 @@ public class ArtistaController : Controller
             .Skip((pagina - 1) * quantidadePorPagina)
             .Take(quantidadePorPagina)
             .ToListAsync();
+
+        // Métricas gerais dos cards (não mudam com busca, filtro ou página)
+        ViewBag.TotalGeral = await _context.Artistas.CountAsync();
+        ViewBag.ArtistasAtivos = await _context.Artistas.CountAsync(a => !a.InativarArtista);
+        ViewBag.ArtistasInativos = await _context.Artistas.CountAsync(a => a.InativarArtista);
 
         // Informações para a View
         ViewBag.Busca = busca;

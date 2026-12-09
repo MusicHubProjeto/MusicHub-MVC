@@ -414,7 +414,7 @@ body.aside-fechado .area-principal {
 /* Barra de Pesquisa e Filtros */
 .barra-ferramentas {
   display: grid;
-  grid-template-columns: 1fr 165px 165px 118px;
+  grid-template-columns: 1fr 165px;
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -509,7 +509,7 @@ body.aside-fechado .area-principal {
 .cabecalho-tabela,
 .linha-tabela {
   display: grid;
-  grid-template-columns: 44px 2.1fr 1.3fr 0.8fr 1fr 110px;
+  grid-template-columns: 2.1fr 1.3fr 0.8fr 1fr 110px;
   align-items: center;
   padding: 0 22px;
 }
@@ -763,7 +763,7 @@ body.aside-fechado .area-principal {
 
   .cabecalho-tabela,
   .linha-tabela {
-    grid-template-columns: 36px 2fr 1fr 95px;
+    grid-template-columns: 2fr 1fr 95px;
   }
 
   .cabecalho-tabela span:nth-child(3),
