@@ -17,3 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Botão "Buscar" da sidebar: leva o foco para o campo de busca do topo
+document.addEventListener('DOMContentLoaded', () => {
+  const atalho = document.getElementById('atalho-busca');
+  const campo = document.getElementById('campo-busca');
+
+  if (atalho && campo) {
+    atalho.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      campo.focus();
+    });
+  }
+});

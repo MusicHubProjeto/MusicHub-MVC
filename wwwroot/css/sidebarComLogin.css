@@ -275,3 +275,28 @@ body.com-aside.aside-fechado .rodape {
     max-width: 100vw !important;
   }
 }
+
+/* ---------- Itens de playlist (mesmo molde das "Músicas curtidas") ---------- */
+/* O texto pode encolher e ganhar "…" em vez de empurrar a caixa roxa */
+.barra-lateral .info-curtidas {
+  min-width: 0;
+}
+
+.barra-lateral .info-curtidas strong,
+.barra-lateral .info-curtidas span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ".lista-playlists-lateral a" (display:block) vencia ".item-curtidas" e desmontava o flex;
+   esta regra é mais específica e devolve o layout lado a lado */
+.barra-lateral .lista-playlists-lateral a.item-curtidas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  margin-bottom: 0;
+  font-size: inherit;
+  color: inherit;
+}
