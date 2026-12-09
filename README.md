@@ -1,6 +1,6 @@
 <p *align*="center">
 
-<img src="~/img/Logo MusicHub (2).svg" alt="Logo" width="540" />
+<img src="wwwroot/img/LogoMusicHub.svg" alt="Logo" width="540" />
 
 </p>
 
