@@ -1,10 +1,10 @@
-<p *align*="center">
+<p align="center">
 
 <img src="wwwroot/img/LogoMusicHub.svg" alt="Logo" width="540" />
 
 </p>
 
-<p *align*="center">
+<p align="center">
 
 <img src="https://img.shields.io/badge/license-mit-brightgreen?style=for-the-badge" />
 
@@ -108,11 +108,13 @@ Obs.: Antes de executar, configure a connection string do SQL Server criando um 
 
 **## 👥 Autores**
 
-- Anderson Pires de Almeida Junior
-- Luanda da Silva Leite
-- Lucas de Oliveira Donega
-- Narcizo Silvério de Almeida
-- Yarllei Thauã França Silva
+## 👥 Autores
+
+- * [Anderson Pires de Almeida Junior](https://github.com/judetur-gif)
+- * [Luanda da Silva Leite](https://github.com/luandasilval)
+- * [Lucas de Oliveira Donega](https://github.com/lucasdonega)
+- * [Narcizo Silvério de Almeida](https://github.com/narcizosilverio)
+- * [Yarllei Thauã França Silva](https://github.com/yarlleith)
 
 **## 📅 Informações do Projeto**
 
