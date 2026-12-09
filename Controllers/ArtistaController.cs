@@ -133,4 +133,69 @@ public class ArtistaController : Controller
         TempData["Sucesso"] = "Artista excluído permanentemente.";
         return RedirectToAction(nameof(Index));
     }
+
+    // GET: /Artista/Listar
+    [HttpGet]
+    
+    public async Task<IActionResult> Listar(
+        string? busca,
+        string? status,
+        int pagina = 1)
+    {
+        int quantidadePorPagina = 20;
+
+        // Consulta inicial
+        var consulta = _context.Artistas
+            .Include(a => a.ArtistaMusica)
+            .AsQueryable();
+
+        // Pesquisa pelo nome
+        if (!string.IsNullOrWhiteSpace(busca))
+        {
+            consulta = consulta.Where(a =>
+                a.NomeArtista.Contains(busca.Trim()));
+        }
+
+        // Filtro por status
+        if (status == "ativos")
+        {
+            consulta = consulta.Where(a => !a.InativarArtista);
+        }
+        else if (status == "inativos")
+        {
+            consulta = consulta.Where(a => a.InativarArtista);
+        }
+
+        // Total de registros encontrados
+        int totalArtistas = await consulta.CountAsync();
+
+        // Quantidade de páginas
+        int totalPaginas = (int)Math.Ceiling(
+            totalArtistas / (double)quantidadePorPagina);
+
+        // Evita páginas inválidas
+        if (pagina < 1)
+            pagina = 1;
+
+        if (totalPaginas > 0 && pagina > totalPaginas)
+            pagina = totalPaginas;
+
+        // Busca os artistas da página atual
+        var artistas = await consulta
+            .OrderBy(a => a.NomeArtista)
+            .Skip((pagina - 1) * quantidadePorPagina)
+            .Take(quantidadePorPagina)
+            .ToListAsync();
+
+        // Informações para a View
+        ViewBag.Busca = busca;
+        ViewBag.Status = status ?? "todos";
+        ViewBag.PaginaAtual = pagina;
+        ViewBag.TotalPaginas = totalPaginas;
+        ViewBag.TotalArtistas = totalArtistas;
+        ViewBag.QuantidadePorPagina = quantidadePorPagina;
+
+        return View(artistas);
+    }
 }
+

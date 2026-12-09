@@ -1,0 +1,485 @@
+```cshtml
+@model List<MusicHubMVC.Models.Artistas>
+
+@{
+    ViewData["Title"] = "MusicHub Admin — Artistas";
+    Layout = null;
+
+    int totalArtistas = ViewBag.TotalArtistas ?? 0;
+    int artistasAtivos = ViewBag.ArtistasAtivos ?? 0;
+    int artistasInativos = ViewBag.ArtistasInativos ?? 0;
+
+    int paginaAtual = ViewBag.PaginaAtual ?? 1;
+    int totalPaginas = ViewBag.TotalPaginas ?? 0;
+    int quantidadePorPagina = ViewBag.QuantidadePorPagina ?? 20;
+
+    string busca = ViewBag.Busca ?? "";
+    string status = ViewBag.Status ?? "todos";
+
+    int primeiroRegistro = totalArtistas == 0
+        ? 0
+        : ((paginaAtual - 1) * quantidadePorPagina) + 1;
+
+    int ultimoRegistro = Math.Min(
+        paginaAtual * quantidadePorPagina,
+        totalArtistas
+    );
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MusicHub Admin — Artistas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/listar-artista.css" asp-append-version="true">
+</head>
+
+<body id="topo">
+
+    <!-- Barra Lateral -->
+    <aside class="barra-lateral-admin" id="barra-lateral-admin">
+
+        <button type="button" class="botao-toggle-aside" id="toggle-aside" aria-label="Abrir ou fechar menu lateral"
+                title="Recolher/Expandir menu">
+            &#10094;
+        </button>
+
+        <div class="topo-aside">
+
+            <a asp-controller="Usuario" asp-action="Listar" class="marca-admin">
+
+                <img src="~/imgs/Logo MusicHub 4 (1).svg" alt="Logo MusicHub" class="icone-marca">
+
+                <span>MusicHub</span>
+
+            </a>
+
+            <span class="subtitulo-workspace">ADMIN WORKSPACE</span>
+
+        </div>
+
+        <div class="grupo-menu-admin">
+
+            <span class="etiqueta-grupo">GERENCIAR</span>
+
+            <nav class="menu-admin">
+
+                <a asp-controller="Usuario" asp-action="Listar" class="item-menu">
+
+                    <span>Usuários</span>
+
+                </a>
+
+                <a asp-controller="Musica" asp-action="Listar" class="item-menu">
+
+                    <span>Músicas</span>
+
+                </a>
+
+                <a asp-controller="Artista" asp-action="Listar" class="item-menu ativo">
+
+                    <span>Artistas</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="rodape-aside">
+
+            <a asp-controller="Home" asp-action="Index" class="item-rodape-aside">
+
+                <span>Voltar ao MusicHub</span>
+
+            </a>
+
+            <a asp-controller="Login" asp-action="Index" class="item-rodape-aside">
+
+                <span>Sair da conta</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="area-principal">
+
+        <!-- Barra Superior -->
+        <header class="barra-topo-admin">
+
+            <span class="titulo-painel">Painel administrativo</span>
+
+            <div class="direita-topo-admin">
+
+                <button type="button" class="botao-notificacao" aria-label="Notificações">
+                </button>
+
+                <div class="perfil-admin">
+
+                    <div class="info-perfil-admin">
+
+                        <strong>
+                            @(ViewBag.AdminNome ?? "Administrador")
+                        </strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="conteudo-admin">
+
+            <!-- Navegação -->
+            <nav class="caminho-navegacao" aria-label="Localização">
+
+                <a asp-controller="Usuario" asp-action="Listar">
+                    Admin
+                </a>
+
+                <span>/</span>
+
+                <span class="atual">Artistas</span>
+
+            </nav>
+
+            <!-- Cabeçalho -->
+            <section class="cabecalho-pagina">
+
+                <div>
+
+                    <h1>Artistas</h1>
+
+                    <p>Conecte novas vozes ao universo MusicHub.</p>
+
+                </div>
+
+                <a asp-controller="Artista" asp-action="Criar" class="botao-primario">
+
+                    <span>+</span>
+
+                    <span>Novo artista</span>
+
+                </a>
+
+            </section>
+
+            <!-- Métricas -->
+            <section class="grade-metricas">
+
+                <article class="cartao-metrica">
+
+                    <div class="topo-metrica">
+                        <span>Total de artistas</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @totalArtistas.ToString("N0")
+                    </strong>
+
+                </article>
+
+                <article class="cartao-metrica">
+
+                    <div class="topo-metrica">
+                        <span>Artistas ativos</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @artistasAtivos.ToString("N0")
+                    </strong>
+
+                </article>
+
+                <article class="cartao-metrica">
+
+                    <div class="topo-metrica">
+                        <span>Artistas inativos</span>
+                    </div>
+
+                    <strong class="valor-metrica">
+                        @artistasInativos.ToString("N0")
+                    </strong>
+
+                </article>
+
+            </section>
+
+            <!-- Pesquisa e Filtros -->
+            <section class="barra-ferramentas">
+
+                <form method="get" asp-controller="Artista" asp-action="Listar" class="campo-pesquisa">
+
+                    <input type="text" name="busca" value="@busca" placeholder="Buscar por nome do artista">
+
+                    <button type="submit" aria-label="Pesquisar">
+                        Pesquisar
+                    </button>
+
+                </form>
+
+                <form method="get" asp-controller="Artista" asp-action="Listar" class="seletor-filtro">
+
+                    <input type="hidden" name="busca" value="@busca">
+
+                    <select name="status" aria-label="Filtrar por status" onchange="this.form.submit()">
+
+                        <option value="todos" selected="@(status == "todos")">
+                            Status: Todos
+                        </option>
+
+                        <option value="ativos" selected="@(status == "ativos")">
+                            Status: Ativos
+                        </option>
+
+                        <option value="inativos" selected="@(status == "inativos")">
+                            Status: Inativos
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </section>
+
+            <!-- Tabela de Artistas -->
+            <section class="cartao-tabela">
+
+                <div class="cabecalho-tabela">
+
+                    <label class="checkbox-custom">
+
+                        <input type="checkbox" id="selecionar-todos">
+
+                        <span></span>
+
+                    </label>
+
+                    <span>Artista</span>
+                    <span>Cadastro</span>
+                    <span>Músicas</span>
+                    <span>Status</span>
+                    <span class="alinhar-direita">Ações</span>
+
+                </div>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var artista in Model)
+                    {
+                        <div class="linha-tabela">
+
+                            <label class="checkbox-custom">
+
+                                <input type="checkbox" class="checkbox-artista" value="@artista.IdArtista">
+
+                                <span></span>
+
+                            </label>
+
+                            <!-- Artista -->
+                            <div class="celula-artista">
+
+                                <div class="info-artista-tabela">
+
+                                    <strong>
+                                        @artista.NomeArtista
+                                    </strong>
+
+                                    <span>
+                                        ID: @artista.IdArtista
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Data de cadastro -->
+                            <div class="texto-coluna">
+
+                                @artista.DataCriacaoArtista.ToString("dd/MM/yyyy")
+
+                            </div>
+
+                            <!-- Quantidade de músicas -->
+                            <div class="texto-coluna">
+
+                                @artista.ArtistaMusica.Count
+
+                            </div>
+
+                            <!-- Status -->
+                            <div>
+
+                                @if (artista.InativarArtista)
+                                {
+                                    <span class="selo-status inativo">
+                                        <i></i>
+                                        Inativo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="selo-status ativo">
+                                        <i></i>
+                                        Ativo
+                                    </span>
+                                }
+
+                            </div>
+
+                            <button type="button" class="botao-filtros">
+                                Filtros
+                            </button>
+
+                            <!-- Ações -->
+                            <div class="acoes-linha">
+
+                                <a asp-controller="Artista" asp-action="Editar" asp-route-id="@artista.IdArtista"
+                                   class="botao-acao-tabela" aria-label="Editar @artista.NomeArtista">
+
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.8">
+
+                                        <path d="M12 20h9" />
+
+                                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="linha-tabela">
+
+                        <p>Nenhum artista encontrado.</p>
+
+                    </div>
+                }
+
+                <!-- Rodapé e Paginação -->
+                <div class="rodape-tabela">
+
+                    <span class="contagem-resultados">
+
+                        Mostrando @primeiroRegistro–@ultimoRegistro de @totalArtistas artistas
+
+                    </span>
+
+                    @if (totalPaginas > 1)
+                    {
+                        <div class="paginacao">
+
+                            <!-- Página anterior -->
+                            @if (paginaAtual > 1)
+                            {
+                                <a asp-controller="Artista" asp-action="Listar" asp-route-busca="@busca"
+                                   asp-route-status="@status" asp-route-pagina="@(paginaAtual - 1)" class="pagina-seta"
+                                   aria-label="Página anterior">
+
+                                    &lsaquo;
+
+                                </a>
+                            }
+
+                            <!-- Números das páginas -->
+                            @for (int i = 1; i <= totalPaginas; i++)
+                            {
+                                if (i == paginaAtual)
+                                {
+                                    <span class="pagina-numero ativa">
+                                        @i
+                                    </span>
+                                }
+                                else if (
+                                    i == 1 ||
+                                    i == totalPaginas ||
+                                    (i >= paginaAtual - 1 && i <= paginaAtual + 1)
+                                )
+                                {
+                                    <a asp-controller="Artista" asp-action="Listar" asp-route-busca="@busca"
+                                       asp-route-status="@status" asp-route-pagina="@i" class="pagina-numero">
+
+                                        @i
+
+                                    </a>
+                                }
+                                else if (
+                                    i == paginaAtual - 2 ||
+                                    i == paginaAtual + 2
+                                )
+                                {
+                                    <span class="pagina-reticencias">
+                                        ...
+                                    </span>
+                                }
+                            }
+
+                            <!-- Próxima página -->
+                            @if (paginaAtual < totalPaginas)
+                            {
+                                <a asp-controller="Artista" asp-action="Listar" asp-route-busca="@busca"
+                                   asp-route-status="@status" asp-route-pagina="@(paginaAtual + 1)" class="pagina-seta"
+                                   aria-label="Próxima página">
+
+                                    &rsaquo;
+
+                                </a>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+
+            </section>
+
+            <!-- Cartão de Dica -->
+            <section class="cartao-dica-artistas">
+
+                <h2>Novas vozes começam aqui.</h2>
+
+                <p>
+                    Cadastre a biografia de um artista para preparar
+                    sua estreia no MusicHub.
+                </p>
+
+                <span class="dica-roxa">
+
+                    Dica: vincule as músicas ao perfil para manter o catálogo organizado.
+
+                </span>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="~/js/listar-artista.js" asp-append-version="true"></script>
+
+</body>
+
+</html>
