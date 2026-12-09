@@ -7,15 +7,6 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        var autenticado = User.Identity?.IsAuthenticated == true;
-
-        if (!autenticado)
-            return View("IndexSemLogin");
-
-        ViewBag.NomeUsuario = User.FindFirst(ClaimTypes.Name)?.Value
-            ?? User.Identity?.Name
-            ?? "ouvinte";
-
-        return View("Index");
+        return View();
     }
 }
