@@ -17,6 +17,8 @@ if (botaoToggle) {
 const selectStatus = document.getElementById('status-usuario');
 const blocoInativacao = document.getElementById('bloco-inativacao');
 const textoStatusResumo = document.getElementById('resumo-status-atual');
+const inputMotivo = document.getElementById('motivo-inativacao');
+const inputPrazo = document.getElementById('prazo-inativacao');
 
 if (selectStatus) {
   selectStatus.addEventListener('change', () => {
@@ -24,6 +26,8 @@ if (selectStatus) {
     if (blocoInativacao) {
       blocoInativacao.style.display = inativo ? 'block' : 'none';
     }
+    if (inputMotivo) inputMotivo.required = inativo;
+    if (inputPrazo) inputPrazo.required = inativo;
     if (textoStatusResumo) {
       textoStatusResumo.textContent = inativo ? 'Inativo' : 'Ativo';
     }

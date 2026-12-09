@@ -58,6 +58,10 @@ img {
   max-width: 100%;
 }
 
+input[type="date"] {
+  color-scheme: dark;
+}
+
 /* Barra Lateral Administrativa */
 .barra-lateral-admin {
   width: var(--largura-lateral-aberta);
