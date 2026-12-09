@@ -230,4 +230,80 @@ public class MusicaController : Controller
         TempData["Sucesso"] = "Música excluída permanentemente.";
         return RedirectToAction(nameof(Index));
     }
+
+    // GET: /Musica/Listar
+    [HttpGet]
+    public async Task<IActionResult> Listar(
+        string? busca,
+        string? status,
+        int? genero,
+        int pagina = 1)
+    {
+        int quantidadePorPagina = 20;
+
+        await CarregarPerfilAdminAsync();
+
+        var consulta = _context.Musica
+            .AsNoTracking()
+            .Include(m => m.ArtistaMusica)
+                .ThenInclude(am => am.IdArtistaNavigation)
+            .Include(m => m.IdGenero)
+            .AsQueryable();
+
+        // Busca por título ou nome do artista
+        if (!string.IsNullOrWhiteSpace(busca))
+        {
+            var termo = busca.Trim();
+            consulta = consulta.Where(m =>
+                m.Titulo.Contains(termo) ||
+                (m.ArtistaMusica != null &&
+                 m.ArtistaMusica.IdArtistaNavigation.NomeArtista.Contains(termo)));
+        }
+
+        // Filtro por status
+        if (status == "ativas")
+            consulta = consulta.Where(m => !m.InativarMusica);
+        else if (status == "inativas")
+            consulta = consulta.Where(m => m.InativarMusica);
+
+        // Filtro por gênero
+        if (genero.HasValue && genero.Value > 0)
+            consulta = consulta.Where(m => m.IdGenero.Any(g => g.IdGenero == genero.Value));
+
+        // Total filtrado, páginas e página atual
+        int totalMusicas = await consulta.CountAsync();
+        int totalPaginas = (int)Math.Ceiling(totalMusicas / (double)quantidadePorPagina);
+
+        if (pagina < 1) pagina = 1;
+        if (totalPaginas > 0 && pagina > totalPaginas) pagina = totalPaginas;
+
+        var musicas = await consulta
+            .OrderBy(m => m.Titulo)
+            .Skip((pagina - 1) * quantidadePorPagina)
+            .Take(quantidadePorPagina)
+            .ToListAsync();
+
+        // Métricas gerais dos cards (não mudam com busca/filtro)
+        ViewBag.TotalGeral = await _context.Musica.CountAsync();
+        ViewBag.MusicasAtivas = await _context.Musica.CountAsync(m => !m.InativarMusica);
+        ViewBag.MusicasInativas = await _context.Musica.CountAsync(m => m.InativarMusica);
+
+        // Lista de gêneros para o filtro
+        ViewBag.Generos = await _context.Genero
+            .AsNoTracking()
+            .OrderBy(g => g.NomeGenero)
+            .ToListAsync();
+
+        // Informações para a View
+        ViewBag.Busca = busca;
+        ViewBag.Status = status ?? "todos";
+        ViewBag.Genero = genero ?? 0;
+        ViewBag.PaginaAtual = pagina;
+        ViewBag.TotalPaginas = totalPaginas;
+        ViewBag.TotalMusicas = totalMusicas;
+        ViewBag.QuantidadePorPagina = quantidadePorPagina;
+
+        return View(musicas);
+    }
+
 }
