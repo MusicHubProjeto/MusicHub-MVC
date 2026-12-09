@@ -1,0 +1,504 @@
+/* Reset e Variáveis */
+:root {
+  --fundo-direito: #050507;
+  --fundo-esquerdo-topo: #261047;
+  --fundo-esquerdo-base: #16092b;
+  --fundo-input: #141418;
+  --borda-input: rgba(255, 255, 255, 0.08);
+  --roxo-principal: #7c3aed;
+  --roxo-hover: #6d28d9;
+  --roxo-texto: #9353ff;
+  --texto-principal: #ffffff;
+  --texto-secundario: #9ca3af;
+  --texto-sutil: #6b7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--fundo-direito);
+  color: var(--texto-principal);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Layout Dividido */
+.tela-autenticacao {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  min-height: 100vh;
+}
+
+/* ==========================================================
+   Painel Esquerdo (compartilhado, não se mexe)
+   ========================================================== */
+.painel-esquerdo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--fundo-esquerdo-base);
+}
+
+/* Imagem preenchendo 100% da altura e largura do lado esquerdo */
+.envoltorio-imagem-painel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.envoltorio-imagem-painel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(38, 16, 71, 0.92) 0%, rgba(29, 12, 56, 0.68) 42%, rgba(20, 8, 38, 0.88) 100%),
+    radial-gradient(circle at 30% 45%, rgba(124, 58, 237, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+.imagem-painel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: contrast(1.08) saturate(1.15);
+}
+
+.topo-painel {
+  padding: 32px 36px 20px;
+  z-index: 2;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+}
+
+.icone-marca {
+  width: 22px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.chamada-painel h1 {
+  font-size: clamp(1.85rem, 2.7vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.chamada-painel p {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.rodape-painel {
+  padding: 18px 36px 26px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  z-index: 2;
+}
+
+/* ==========================================================
+   Painel Direito + palco (é aqui que acontece o slide)
+   ========================================================== */
+.painel-direito {
+  background-color: var(--fundo-direito);
+  overflow: hidden; /* esconde o painel que está fora da tela */
+}
+
+/* O palco tem a largura de 2 painéis, lado a lado */
+.palco {
+  display: flex;
+  width: 200%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* -50% do palco = exatamente 1 painel para a esquerda */
+.palco.no-cadastro {
+  transform: translateX(-50%);
+}
+
+.painel {
+  width: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.painel-login {
+  padding: 40px 24px;
+}
+
+.painel-cadastro {
+  padding: 36px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palco {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Formulário: partes iguais no login e no cadastro
+   ========================================================== */
+.caixa-formulario {
+  width: 100%;
+}
+
+.selo-boas-vindas {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--roxo-texto);
+}
+
+.caixa-formulario h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.subtitulo-formulario {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.formulario-login,
+.formulario-cadastro {
+  display: flex;
+  flex-direction: column;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.grupo-campo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.grupo-campo input {
+  width: 100%;
+  background-color: var(--fundo-input);
+  border: 1px solid var(--borda-input);
+  border-radius: 10px;
+  padding: 0 16px;
+  color: var(--texto-principal);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grupo-campo input::placeholder {
+  color: var(--texto-sutil);
+}
+
+.grupo-campo input:focus {
+  border-color: var(--roxo-principal);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+.dica-campo {
+  font-size: 0.72rem;
+  color: var(--texto-sutil);
+  margin-top: 2px;
+}
+
+.campo-senha {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-senha input {
+  padding-right: 44px;
+}
+
+.botao-mostrar-senha {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.botao-mostrar-senha:hover {
+  color: var(--texto-principal);
+}
+
+.botao-mostrar-senha svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Checkbox (manter conectado / termos) */
+.caixa-selecao {
+  display: flex;
+  width: fit-content;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  user-select: none;
+}
+
+.caixa-selecao input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.marcador-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: var(--fundo-input);
+  border: 1px solid var(--borda-input);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.caixa-selecao input:checked + .marcador-checkbox {
+  background-color: var(--roxo-principal);
+  border-color: var(--roxo-principal);
+}
+
+.caixa-selecao input:checked + .marcador-checkbox::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.link-termo {
+  color: #e5e7eb;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-termo:hover {
+  color: #ffffff;
+}
+
+.link-roxo {
+  color: var(--roxo-texto);
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.link-roxo:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* Botão principal (Entrar / Criar minha conta) */
+.botao-entrar,
+.botao-criar-conta {
+  margin-top: 8px;
+  width: 100%;
+  height: 46px;
+  background-color: var(--roxo-principal);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.botao-entrar:hover,
+.botao-criar-conta:hover {
+  background-color: var(--roxo-hover);
+  transform: translateY(-1px);
+}
+
+/* Rodapé do formulário (link para a outra tela) */
+.divisor-cadastro,
+.divisor-login {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.link-voltar {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--texto-sutil);
+  transition: color 0.2s;
+}
+
+.link-voltar:hover {
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================
+   Diferenças só do LOGIN (espaçamentos um pouco maiores)
+   ========================================================== */
+.painel-login .caixa-formulario {
+  max-width: 390px;
+}
+
+.painel-login .selo-boas-vindas {
+  margin-bottom: 10px;
+}
+
+.painel-login h2 {
+  margin-bottom: 6px;
+}
+
+.painel-login .subtitulo-formulario {
+  margin-bottom: 30px;
+}
+
+.formulario-login {
+  gap: 18px;
+}
+
+.painel-login .grupo-campo {
+  gap: 8px;
+}
+
+.painel-login .grupo-campo input {
+  height: 46px;
+  font-size: 0.88rem;
+}
+
+.opcoes-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.painel-login .caixa-selecao {
+  align-items: center;
+  gap: 8px;
+}
+
+.divisor-cadastro {
+  margin-top: 28px;
+  padding-top: 22px;
+}
+
+/* ==========================================================
+   Diferenças só do CADASTRO (mais compacto, tem mais campos)
+   ========================================================== */
+.painel-cadastro .caixa-formulario {
+  max-width: 400px;
+}
+
+.painel-cadastro .selo-boas-vindas {
+  margin-bottom: 8px;
+}
+
+.painel-cadastro h2 {
+  margin-bottom: 4px;
+}
+
+.painel-cadastro .subtitulo-formulario {
+  margin-bottom: 24px;
+}
+
+.formulario-cadastro {
+  gap: 15px;
+}
+
+.painel-cadastro .grupo-campo {
+  gap: 6px;
+}
+
+.painel-cadastro .grupo-campo input {
+  height: 44px;
+  font-size: 0.86rem;
+}
+
+.opcoes-cadastro {
+  margin-top: 4px;
+}
+
+.painel-cadastro .caixa-selecao {
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.painel-cadastro .marcador-checkbox {
+  margin-top: 1px;
+}
+
+.divisor-login {
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .tela-autenticacao {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-esquerdo {
+    display: none;
+  }
+}
+
+.campo-admin[hidden] {
+  display: none;
+}
