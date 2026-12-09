@@ -110,11 +110,11 @@ Obs.: Antes de executar, configure a connection string do SQL Server criando um 
 
 ## 👥 Autores
 
-- * [Anderson Pires de Almeida Junior](https://github.com/judetur-gif)
-- * [Luanda da Silva Leite](https://github.com/luandasilval)
-- * [Lucas de Oliveira Donega](https://github.com/lucasdonega)
-- * [Narcizo Silvério de Almeida](https://github.com/narcizosilverio)
-- * [Yarllei Thauã França Silva](https://github.com/yarlleith)
+-  [Anderson Pires de Almeida Junior](https://github.com/judetur-gif)
+-  [Luanda da Silva Leite](https://github.com/luandasilval)
+-  [Lucas de Oliveira Donega](https://github.com/lucasdonega)
+-  [Narcizo Silvério de Almeida](https://github.com/narcizosilverio)
+-  [Yarllei Thauã França Silva](https://github.com/yarlleith)
 
 **## 📅 Informações do Projeto**
 
