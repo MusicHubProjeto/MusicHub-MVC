@@ -5,31 +5,107 @@ using MusicHubMVC.ViewModels;
 
 namespace MusicHubMVC.Controllers;
 
-public class UsuariosController : Controller
+public class UsuarioController : Controller
 {
     private readonly AppDbContext _context;
 
-    public UsuariosController(AppDbContext context)
+    public UsuarioController(AppDbContext context)
     {
         _context = context;
     }
 
-    // GET: /Usuarios
+    // GET: /Usuario -> Redireciona para a listagem de usuários
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public IActionResult Index()
     {
-        var primeiroUsuario = await _context.Usuario
-            .Where(u => !u.ExcluirUsuario)
-            .OrderBy(u => u.IdUsuario)
-            .FirstOrDefaultAsync();
-
-        if (primeiroUsuario == null)
-            return NotFound("Nenhum usuário ativo encontrado no banco de dados.");
-
-        return RedirectToAction(nameof(Editar), new { id = primeiroUsuario.IdUsuario });
+        return RedirectToAction(nameof(Listar));
     }
 
-    // GET: /Usuarios/Editar/1
+    // GET: /Usuario/Listar
+    [HttpGet]
+    public async Task<IActionResult> Listar(
+        string? busca,
+        string? status,
+        int page = 1)
+    {
+        // Quantidade de usuários por página
+        int pageSize = 20;
+
+        // Consulta inicial no banco (ignorando excluídos logicamente)
+        var consulta = _context.Usuario
+            .AsNoTracking()
+            .Where(u => !u.ExcluirUsuario);
+
+        // Métricas gerais
+        ViewBag.Total = await consulta.CountAsync();
+
+        ViewBag.Ativos = await consulta
+            .CountAsync(u => !u.InativarUsuario);
+
+        ViewBag.Inativos = await consulta
+            .CountAsync(u => u.InativarUsuario);
+
+        // Pesquisa por nome ou e-mail
+        if (!string.IsNullOrWhiteSpace(busca))
+        {
+            busca = busca.Trim();
+
+            consulta = consulta.Where(u =>
+                u.Nome.Contains(busca) ||
+                u.Email.Contains(busca));
+        }
+
+        // Filtro por status
+        if (status == "ativos")
+        {
+            consulta = consulta.Where(u => !u.InativarUsuario);
+        }
+        else if (status == "inativos")
+        {
+            consulta = consulta.Where(u => u.InativarUsuario);
+        }
+
+        // Conta os resultados após pesquisa e filtro
+        int totalFiltrado = await consulta.CountAsync();
+
+        // Calcula a quantidade de páginas
+        int totalPaginas = (int)Math.Ceiling(totalFiltrado / (double)pageSize);
+
+        // Garante pelo menos uma página
+        if (totalPaginas == 0)
+        {
+            totalPaginas = 1;
+        }
+
+        // Verifica se a página solicitada é válida
+        if (page < 1)
+        {
+            page = 1;
+        }
+        else if (page > totalPaginas)
+        {
+            page = totalPaginas;
+        }
+
+        // Envia informações para a View
+        ViewBag.Busca = busca;
+        ViewBag.Status = status ?? "todos";
+        ViewBag.TotalFiltrado = totalFiltrado;
+        ViewBag.PaginaAtual = page;
+        ViewBag.TotalPaginas = totalPaginas;
+
+        // Busca somente os usuários da página atual
+        var usuarios = await consulta
+            .OrderBy(u => u.Nome)
+            .ThenBy(u => u.IdUsuario)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return View(usuarios);
+    }
+
+    // GET: /Usuario/Editar/1
     [HttpGet]
     public async Task<IActionResult> Editar(int id)
     {
@@ -54,7 +130,7 @@ public class UsuariosController : Controller
         return View(viewModel);
     }
 
-    // POST: /Usuarios/Editar/1
+    // POST: /Usuario/Editar/1
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Editar(int id, EditarUsuarioViewModel model)
@@ -102,7 +178,7 @@ public class UsuariosController : Controller
         return RedirectToAction(nameof(Editar), new { id = usuario.IdUsuario });
     }
 
-    // POST: /Usuarios/Excluir/1 (Exclusão lógica conforme regra Excluir_Usuario do DDL)
+    // POST: /Usuario/Excluir/1 (Exclusão lógica conforme regra Excluir_Usuario do DDL)
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Excluir(int id)
@@ -115,6 +191,6 @@ public class UsuariosController : Controller
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Conta marcada como excluída com sucesso.";
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Listar));
     }
 }

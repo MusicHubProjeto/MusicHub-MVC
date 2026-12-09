@@ -25,7 +25,7 @@
     </button>
 
     <div class="topo-aside">
-      <a asp-controller="Usuarios" asp-action="Index" class="marca-admin">
+      <a asp-controller="Usuario" asp-action="Listar" class="marca-admin">
         <img src="~/img/Logo MusicHub 4 (3).svg" alt="Logo MusicHub" class="icone-marca">
         <span>MusicHub</span>
       </a>
@@ -36,7 +36,7 @@
       <span class="etiqueta-grupo">GERENCIAR</span>
 
       <nav class="menu-admin">
-        <a asp-controller="Usuarios" asp-action="Index" class="item-menu ativo">
+        <a asp-controller="Usuario" asp-action="Listar" class="item-menu ativo">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
@@ -113,15 +113,15 @@
     <main class="conteudo-admin">
       <!-- Caminho de Navegação -->
       <nav class="caminho-navegacao" aria-label="Localização">
-        <a asp-controller="Usuarios" asp-action="Index">Admin</a>
+        <a asp-controller="Usuario" asp-action="Listar">Admin</a>
         <span>/</span>
-        <a asp-controller="Usuarios" asp-action="Index">Usuários</a>
+        <a asp-controller="Usuario" asp-action="Listar">Usuários</a>
         <span>/</span>
         <span class="atual">Editar usuário</span>
       </nav>
 
       <!-- Link Voltar -->
-      <a asp-controller="Usuarios" asp-action="Index" class="link-voltar">
+      <a asp-controller="Usuario" asp-action="Listar" class="link-voltar">
         <span>&larr;</span>
         <span>Voltar para usuários</span>
       </a>
@@ -143,7 +143,7 @@
       }
 
       <!-- Formulário Principal em Duas Colunas -->
-      <form asp-controller="Usuarios" asp-action="Editar" asp-route-id="@Model.IdUsuario" method="post" class="grade-edicao-usuario" id="form-editar-usuario">
+      <form asp-controller="Usuario" asp-action="Editar" asp-route-id="@Model.IdUsuario" method="post" class="grade-edicao-usuario" id="form-editar-usuario">
         @Html.AntiForgeryToken()
 
         <!-- Coluna Esquerda -->
@@ -196,7 +196,7 @@
           <!-- Botões de Ação -->
           <div class="barra-acoes-formulario">
             <div class="grupo-botoes-acao">
-              <a asp-controller="Usuarios" asp-action="Index" class="botao-cancelar">Cancelar</a>
+              <a asp-controller="Usuario" asp-action="Listar" class="botao-cancelar">Cancelar</a>
               <button type="submit" class="botao-salvar">Salvar alterações</button>
             </div>
             <span class="aviso-imediato">As alterações têm efeito imediato na plataforma.</span>
@@ -245,7 +245,7 @@
           <p>Esta ação desativa o acesso do usuário de forma irreversível no sistema.</p>
         </div>
 
-        <form asp-controller="Usuarios" asp-action="Excluir" asp-route-id="@Model.IdUsuario" method="post" id="form-excluir-usuario">
+        <form asp-controller="Usuario" asp-action="Excluir" asp-route-id="@Model.IdUsuario" method="post" id="form-excluir-usuario">
           @Html.AntiForgeryToken()
           <button type="submit" class="botao-excluir-usuario">Excluir usuário</button>
         </form>
