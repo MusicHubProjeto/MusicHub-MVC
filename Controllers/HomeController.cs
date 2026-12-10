@@ -149,7 +149,7 @@ public class HomeController : Controller
         ("Tokyo Drift",          "Teriyaki Boyz",        "/img/capa-Tokyo.png"),
 
         ("Gangsta",              "Kehlani",              "/img/capa-Gangsta.png"),
-        ("Passa",                "MC Liriinho",          "/img/capa-Passa.png"),
+        ("Passa",                "MC Livinho",          "/img/capa-Passa.png"),
         ("Ex",                   "MC Leozin",            "/img/capa-Ex.png"),
         ("Corda",                "Menos é Mais",         "/img/capa-Corda.png"),
         ("Confia",               "Menos é Mais",         "/img/capa-Lapada.png"),
