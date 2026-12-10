@@ -65,6 +65,161 @@ public class MusicaController : Controller
         return RedirectToAction(nameof(Editar), new { id = primeiraMusica.IdMusica });
     }
 
+    // Limite de upload da tela Nova música (áudio até 50 MB + capa até 5 MB)
+private const long LimiteRequisicaoCriar = 60 * 1024 * 1024;
+
+private async Task CarregarListasCriarAsync()
+{
+    ViewBag.Artistas = await _context.Artistas
+        .AsNoTracking()
+        .OrderBy(a => a.NomeArtista)
+        .Select(a => new SelectListItem { Value = a.IdArtista.ToString(), Text = a.NomeArtista })
+        .ToListAsync();
+
+    ViewBag.Generos = await _context.Genero
+        .AsNoTracking()
+        .OrderBy(g => g.NomeGenero)
+        .Select(g => new SelectListItem { Value = g.IdGenero.ToString(), Text = g.NomeGenero })
+        .ToListAsync();
+}
+
+// GET: /Musica/Criar
+[HttpGet]
+public async Task<IActionResult> Criar()
+{
+    await CarregarPerfilAdminAsync();
+    await CarregarListasCriarAsync();
+    return View();
+}
+
+// POST: /Musica/Criar
+[HttpPost]
+[ValidateAntiForgeryToken]
+[RequestSizeLimit(LimiteRequisicaoCriar)]
+[RequestFormLimits(MultipartBodyLengthLimit = LimiteRequisicaoCriar)]
+public async Task<IActionResult> Criar(
+    string? titulo,
+    int? idArtista,
+    string? album,              // ainda não existe coluna no banco
+    int? idGenero,
+    DateOnly? lancamento,       // ainda não existe coluna no banco
+    string? status,
+    int? duracaoSegundos,
+    IFormFile? arquivoAudio,
+    IFormFile? capa)
+{
+    await CarregarPerfilAdminAsync();
+
+    titulo = titulo?.Trim() ?? "";
+    status = status == "ativo" ? "ativo" : "inativo";
+
+    // Devolve o formulário preenchido quando algo dá errado
+    async Task<IActionResult> Reexibir(string erro)
+    {
+        ViewBag.Titulo = titulo;
+        ViewBag.Album = album;
+        ViewBag.IdArtista = idArtista?.ToString();
+        ViewBag.IdGenero = idGenero?.ToString();
+        ViewBag.Lancamento = lancamento?.ToString("yyyy-MM-dd");
+        ViewBag.Status = status;
+        ViewBag.Erro = erro;
+        await CarregarListasCriarAsync();
+        return View();
+    }
+
+    // Título
+    if (titulo.Length == 0)
+        return await Reexibir("O título da música é obrigatório.");
+    if (titulo.Length > 200)
+        return await Reexibir("O título deve ter no máximo 200 caracteres.");
+
+    // Artista e gênero precisam existir
+    if (idArtista == null || !await _context.Artistas.AnyAsync(a => a.IdArtista == idArtista.Value))
+        return await Reexibir("Selecione um artista válido.");
+
+    var genero = idGenero == null ? null : await _context.Genero.FindAsync(idGenero.Value);
+    if (genero == null)
+        return await Reexibir("Selecione um gênero válido.");
+
+    // Arquivo de áudio (MP3, WAV ou FLAC, até 50 MB)
+    if (arquivoAudio == null || arquivoAudio.Length == 0)
+        return await Reexibir("Selecione o arquivo de áudio da música.");
+    if (arquivoAudio.Length > 50 * 1024 * 1024)
+        return await Reexibir("O arquivo de áudio deve ter no máximo 50 MB.");
+
+    string extAudio = Path.GetExtension(arquivoAudio.FileName).ToLowerInvariant();
+    if (extAudio is not (".mp3" or ".wav" or ".flac"))
+        return await Reexibir("Formato de áudio inválido. Envie MP3, WAV ou FLAC.");
+
+    // Capa (opcional, JPG ou PNG, até 5 MB)
+    string? extCapa = null;
+    if (capa != null && capa.Length > 0)
+    {
+        if (capa.Length > 5 * 1024 * 1024)
+            return await Reexibir("A capa deve ter no máximo 5 MB.");
+
+        extCapa = Path.GetExtension(capa.FileName).ToLowerInvariant();
+        if (extCapa is not (".jpg" or ".jpeg" or ".png"))
+            return await Reexibir("A capa deve ser uma imagem JPG ou PNG.");
+    }
+
+    // Salva os arquivos em wwwroot (áudio e capa usam o mesmo nome-base)
+    string nomeBase = Guid.NewGuid().ToString("N");
+    string raiz = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+    string pastaAudio = Path.Combine(raiz, "audio");
+    Directory.CreateDirectory(pastaAudio);
+    string caminhoFisicoAudio = Path.Combine(pastaAudio, nomeBase + extAudio);
+
+    await using (var streamAudio = new FileStream(caminhoFisicoAudio, FileMode.Create))
+    {
+        await arquivoAudio.CopyToAsync(streamAudio);
+    }
+
+    string? caminhoFisicoCapa = null;
+    if (capa != null && capa.Length > 0 && extCapa != null)
+    {
+        string pastaCapas = Path.Combine(raiz, "img", "capas");
+        Directory.CreateDirectory(pastaCapas);
+        caminhoFisicoCapa = Path.Combine(pastaCapas, nomeBase + extCapa);
+
+        await using var streamCapa = new FileStream(caminhoFisicoCapa, FileMode.Create);
+        await capa.CopyToAsync(streamCapa);
+    }
+
+    // CK_Musica_Inativacao: música inativa precisa de Motivo e Prazo
+    bool inativar = status == "inativo";
+
+    var musica = new Musica
+    {
+        Titulo = titulo,
+        DuracaoSegundos = duracaoSegundos > 0 ? duracaoSegundos : null,
+        CaminhoArquivo = $"/audio/{nomeBase}{extAudio}",
+        InativarMusica = inativar,
+        MotivoInativacao = inativar ? "Aguardando publicação" : null,
+        PrazoInativacao = inativar ? DateOnly.FromDateTime(DateTime.Today.AddDays(30)) : null,
+        ArtistaMusica = new ArtistaMusica { IdArtista = idArtista.Value, Principal = true }
+    };
+    musica.IdGenero.Add(genero);
+
+    try
+    {
+        _context.Musica.Add(musica);
+        await _context.SaveChangesAsync();
+    }
+    catch (DbUpdateException)
+    {
+        // Não deixa arquivo órfão se o banco recusar
+        if (System.IO.File.Exists(caminhoFisicoAudio)) System.IO.File.Delete(caminhoFisicoAudio);
+        if (caminhoFisicoCapa != null && System.IO.File.Exists(caminhoFisicoCapa)) System.IO.File.Delete(caminhoFisicoCapa);
+
+        return await Reexibir("Não foi possível cadastrar a música. Verifique os dados e tente novamente.");
+    }
+
+    TempData["Sucesso"] = $"Música \"{musica.Titulo}\" cadastrada com sucesso!";
+    return RedirectToAction(nameof(Listar));
+}
+
     // GET: /Musica/Editar/1
     [HttpGet]
     public async Task<IActionResult> Editar(int id)
