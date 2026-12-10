@@ -1,0 +1,57 @@
+@model CarrosselMusicasViewModel
+@{
+    // classes do carrossel: quantidade de colunas + tamanho
+    var visitante = !string.IsNullOrEmpty(Model.UrlLogin);
+    var classes = "carrossel carrossel--album carrossel--c" + Model.Colunas
+                  + (Model.Pequeno ? " carrossel--pequeno" : "")
+                  + (visitante ? " carrossel--cartao" : "");   // no visitante cada card é uma "caixinha"
+}
+
+<section class="secao-dashboard">
+  <div class="cabecalho-bloco">
+    <div>
+      <h2 class="titulo-secao">@Model.Titulo</h2>
+      @if (!string.IsNullOrEmpty(Model.Subtitulo))
+      {
+        <p class="subtitulo-secao">@Model.Subtitulo</p>
+      }
+    </div>
+  </div>
+
+  <div class="@classes">
+    <button type="button" class="carrossel-botao anterior" aria-label="Anterior">&#10094;</button>
+
+    <div class="carrossel-trilha">
+      @foreach (var m in Model.Itens)
+      {
+        if (visitante)
+        {
+          <a class="cartao-album" href="@Model.UrlLogin" title="Entre para ouvir">
+            <div class="capa-album">
+              <img src="@m.Capa" alt="@m.Titulo" loading="lazy">
+            </div>
+            <h4>@m.Titulo</h4>
+            <p>@m.Artista</p>
+          </a>
+        }
+        else
+        {
+          <article class="cartao-album">
+            <div class="capa-album">
+              <img src="@m.Capa" alt="@m.Titulo" loading="lazy">
+              <button type="button" class="botao-play-card" data-play
+                      data-id="@m.Id" data-titulo="@m.Titulo" data-artista="@m.Artista" data-capa="@m.Capa"
+                      aria-label="Tocar @m.Titulo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+            </div>
+            <h4>@m.Titulo</h4>
+            <p>@m.Artista</p>
+          </article>
+        }
+      }
+    </div>
+
+    <button type="button" class="carrossel-botao proximo" aria-label="Próximos">&#10095;</button>
+  </div>
+</section>

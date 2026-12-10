@@ -1,0 +1,156 @@
+﻿@inject IWebHostEnvironment Env
+@{
+    // Nome e foto do usuário logado (a Home coloca no ViewData o que veio do banco;
+    // se uma página não informar, usa o nome que está no cookie de login)
+    var nome = ViewData["NomeCompleto"]?.ToString() ?? User.Identity?.Name ?? "";
+    var foto = ViewData["Foto"]?.ToString();
+
+    // "Ana Souza Lima" -> "AL" (primeira letra do primeiro e do último nome)
+    var partes = nome.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var iniciais = partes.Length == 0 ? "?"
+                 : partes.Length == 1 ? partes[0][..1].ToUpper()
+                 : (partes[0][..1] + partes[^1][..1]).ToUpper();
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub - @ViewData["Title"]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="~/css/homeComLogin.css">
+  <link rel="stylesheet" href="~/css/sidebarComLogin.css">
+  <link rel="stylesheet" href="~/css/onda.css">
+  <link rel="stylesheet" href="~/css/carrossel.css">
+  <link rel="shortcut icon" href="~/img/Logo1.svg">
+</head>
+
+<body class="com-aside sem-player">
+
+  <aside class="barra-lateral" id="barra-lateral">
+    <button type="button" class="botao-toggle-aside" id="toggle-aside" aria-label="Abrir ou fechar menu lateral"
+            title="Recolher/Expandir menu">
+      &#10094;
+    </button>
+
+    <a asp-controller="Home" asp-action="Index" class="marca">
+      <img src="~/img/Logo1.svg" alt="Logo MusicHub" class="icone-marca">
+      <span>MusicHub</span>
+    </a>
+
+    <nav class="menu-principal">
+      <a asp-controller="Home" asp-action="Index" class="item-menu ativo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" />
+        </svg>
+        <span>Início</span>
+      </a>
+      <a href="#" class="item-menu" id="atalho-busca">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <span>Buscar</span>
+      </a>
+      <a asp-controller="Playlists" asp-action="Index" class="item-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19V5m5 14V5m5 14l4-13" />
+        </svg>
+        <span>Sua biblioteca</span>
+      </a>
+    </nav>
+
+    <div class="secao-colecao">
+      <div class="cabecalho-colecao">
+        <span>SUA COLEÇÃO</span>
+        <a asp-controller="Playlists" asp-action="Index" class="botao-adicionar" aria-label="Criar playlist">+</a>
+      </div>
+
+      <a asp-controller="Favoritas" asp-action="Index" class="item-curtidas">
+        <div class="icone-curtidas">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z" />
+          </svg>
+        </div>
+        <div class="info-curtidas">
+          <strong>Músicas curtidas</strong>
+          <span>128 músicas</span>
+        </div>
+      </a>
+
+      <ul class="lista-playlists-lateral">
+        @foreach (var playlist in new[] { "No meu repeat", "Viagem sem pressa", "Para criar", "Descobertas da semana" })
+        {
+          <li>
+            <a asp-controller="Playlists" asp-action="Index" class="item-curtidas">
+              <div class="icone-curtidas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></div>
+              <div class="info-curtidas">
+                <strong>@playlist</strong>
+                <span>12 músicas</span>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </aside>
+
+  <main class="conteudo-principal">
+
+    <div class="fundo-onda" aria-hidden="true">
+      <svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0 160 C240 80 480 80 720 160 S1200 240 1440 160 S1920 80 2160 160 S2640 240 2880 160 V320 H0 Z" fill="currentColor" /></svg>
+      <svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0 160 C240 80 480 80 720 160 S1200 240 1440 160 S1920 80 2160 160 S2640 240 2880 160 V320 H0 Z" fill="currentColor" /></svg>
+    </div>
+
+    <header class="barra-superior">
+      <label class="campo-busca" for="campo-busca">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input id="campo-busca" type="text" placeholder="O que você quer ouvir hoje?" autocomplete="off">
+      </label>
+
+      <div class="perfil-usuario">
+        <button type="button" class="botao-notificacao" aria-label="Notificações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+        <a asp-controller="Perfil" asp-action="Index" class="avatar-usuario" title="@nome">
+          @if (!string.IsNullOrWhiteSpace(foto))
+          {
+            <img src="@Url.Content(foto)" alt="@nome">
+            <span>@iniciais</span>
+          }
+          else
+          {
+            @* sem foto cadastrada: círculo com as iniciais *@
+            <span class="avatar-iniciais">@iniciais</span>
+          }
+        </a>
+      </div>
+    </header>
+
+    @RenderBody()
+
+  </main>
+
+  @* TEMPORÁRIO: só aparece em Development. Desloga o usuário de teste e volta para a Home do visitante. *@
+  @if (Env.IsDevelopment())
+  {
+    <a asp-controller="Home" asp-action="SairTeste" class="botao-teste">Sair (voltar à Home sem login)</a>
+  }
+
+  <script src="~/js/sidebar.js"></script>
+  <script src="~/js/carrossel.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
