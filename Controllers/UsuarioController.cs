@@ -1,17 +1,22 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
+using MusicHubMVC.Models;
 using MusicHubMVC.ViewModels;
+using System.Security.Cryptography;
 
 namespace MusicHubMVC.Controllers;
 
 public class UsuarioController : Controller
 {
     private readonly AppDbContext _context;
+    private readonly IPasswordHasher<Usuario> _passwordHasher;
 
-    public UsuarioController(AppDbContext context)
+    public UsuarioController(AppDbContext context, IPasswordHasher<Usuario> passwordHasher)
     {
         _context = context;
+        _passwordHasher = passwordHasher;
     }
 
     private async Task CarregarPerfilAdminAsync()
@@ -90,6 +95,121 @@ public class UsuarioController : Controller
             .ToListAsync();
 
         return View(usuarios);
+    }
+
+    // GET: /Usuario/Criar
+    [HttpGet]
+    public async Task<IActionResult> Criar()
+    {
+        await CarregarPerfilAdminAsync();
+        return View();
+    }
+
+    // POST: /Usuario/Criar
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Criar(
+        string? nome,
+        string? email,
+        string? tipo,
+        string? status,
+        string? motivoInativacao,
+        DateOnly? prazoInativacao)
+    {
+        await CarregarPerfilAdminAsync();
+
+        nome = nome?.Trim() ?? "";
+        email = email?.Trim() ?? "";
+        tipo = string.IsNullOrWhiteSpace(tipo) ? "O" : tipo;
+        status = status == "inativo" ? "inativo" : "ativo";
+        motivoInativacao = motivoInativacao?.Trim();
+
+        // Devolve o formulário preenchido quando algo dá errado
+        IActionResult Reexibir(string? erro = null, string? erroEmail = null)
+        {
+            ViewBag.Nome = nome;
+            ViewBag.Email = email;
+            ViewBag.Tipo = tipo;
+            ViewBag.Status = status;
+            ViewBag.MotivoInativacao = motivoInativacao;
+            ViewBag.PrazoInativacao = prazoInativacao?.ToString("yyyy-MM-dd");
+            ViewBag.Erro = erro;
+            ViewBag.ErroEmail = erroEmail;
+            return View();
+        }
+
+        if (nome.Length == 0)
+            return Reexibir("O nome completo é obrigatório.");
+
+        if (nome.Length > 100)
+            return Reexibir("O nome deve ter no máximo 100 caracteres.");
+
+        if (email.Length == 0)
+            return Reexibir("O e-mail é obrigatório.");
+
+        if (email.Length > 100 || !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email))
+            return Reexibir(erroEmail: "Informe um e-mail válido.");
+
+        // CK_Usuario_Tipo: só 'O' (Ouvinte) ou 'A' (Administrador)
+        if (tipo != "O" && tipo != "A")
+            return Reexibir("Selecione um tipo de perfil válido.");
+
+        // UQ_Usuario_Email
+        bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == email);
+        if (emailExiste)
+            return Reexibir(erroEmail: "Este e-mail já está cadastrado para outro usuário.");
+
+        // CK_Usuario_Inativacao
+        bool inativar = status == "inativo";
+        if (inativar && (string.IsNullOrWhiteSpace(motivoInativacao) || prazoInativacao == null))
+            return Reexibir("Ao cadastrar um usuário como Inativo, o Motivo e o Prazo de Inativação são obrigatórios.");
+
+        var usuario = new Usuario
+        {
+            Nome = nome,
+            Email = email,
+            Tipo = tipo,
+            DataCadastro = DateTime.Now,
+            ExcluirUsuario = false,
+            InativarUsuario = inativar,
+            MotivoInativacao = inativar ? motivoInativacao : null,
+            PrazoInativacao = inativar ? prazoInativacao : null,
+            Senha = string.Empty
+        };
+
+        // Senha é NOT NULL (hash). O usuário define a dela pelo convite, então salvamos
+        // o hash de uma senha temporária aleatória.
+        usuario.Senha = _passwordHasher.HashPassword(usuario, GerarSenhaTemporaria());
+
+        await using var transacao = await _context.Database.BeginTransactionAsync();
+        try
+        {
+            _context.Usuario.Add(usuario);
+            await _context.SaveChangesAsync(); // gera o IdUsuario
+
+            if (usuario.Tipo == "A")
+                _context.Administrador.Add(new Administrador { IdAdministrador = usuario.IdUsuario, Tipo = "A" });
+            else
+                _context.UsuarioOuvinte.Add(new UsuarioOuvinte { IdUsuarioOuvinte = usuario.IdUsuario, Tipo = "O" });
+
+            await _context.SaveChangesAsync();
+            await transacao.CommitAsync();
+        }
+        catch (DbUpdateException)
+        {
+            await transacao.RollbackAsync();
+            return Reexibir("Não foi possível cadastrar o usuário. Verifique os dados e tente novamente.");
+        }
+
+        // TODO: enviar o convite por e-mail quando existir o serviço de e-mail.
+
+        TempData["Sucesso"] = $"Usuário \"{usuario.Nome}\" cadastrado com sucesso!";
+        return RedirectToAction(nameof(Listar));
+    }
+
+    private static string GerarSenhaTemporaria()
+    {
+        return Convert.ToBase64String(RandomNumberGenerator.GetBytes(24));
     }
 
     // GET: /Usuario/Editar/1
