@@ -73,22 +73,22 @@ public class ArtistaController : Controller
     {
         int quantidadePorPagina = 20;
 
-        // Foto e nome do administrador (barra superior)
+        // foto e nome do administrador (barra superior)
         await CarregarPerfilAdminAsync();
 
-        // Consulta inicial
+        // consulta inicial
         var consulta = _context.Artistas
             .Include(a => a.ArtistaMusica)
             .AsQueryable();
 
-        // Pesquisa pelo nome
+        // pesquisa pelo nome
         if (!string.IsNullOrWhiteSpace(busca))
         {
             consulta = consulta.Where(a =>
                 a.NomeArtista.Contains(busca.Trim()));
         }
 
-        // Filtro por status
+        // filtro por status
         if (status == "ativos")
         {
             consulta = consulta.Where(a => !a.InativarArtista);
@@ -98,21 +98,21 @@ public class ArtistaController : Controller
             consulta = consulta.Where(a => a.InativarArtista);
         }
 
-        // Total de registros encontrados
+        // total de registros encontrados
         int totalArtistas = await consulta.CountAsync();
 
-        // Quantidade de páginas
+        // quantidade de páginas
         int totalPaginas = (int)Math.Ceiling(
             totalArtistas / (double)quantidadePorPagina);
 
-        // Evita páginas inválidas
+        // evita páginas inválidas
         if (pagina < 1)
             pagina = 1;
 
         if (totalPaginas > 0 && pagina > totalPaginas)
             pagina = totalPaginas;
 
-        // Busca os artistas da página atual
+        // busca os artistas da página atual
         var artistas = await consulta
             .OrderBy(a => a.NomeArtista)
             .Skip((pagina - 1) * quantidadePorPagina)
