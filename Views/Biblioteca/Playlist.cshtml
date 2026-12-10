@@ -1,0 +1,198 @@
+@model MusicHubMVC.ViewModels.PlaylistViewModel
+@{
+    ViewData["Title"] = Model.Nome;
+    var acaoAdicionar = Model.EhFavoritas ? "FavoritarMusica" : "AdicionarMusica";
+    var acaoRemover = Model.EhFavoritas ? "DesfavoritarMusica" : "RemoverMusica";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/playlist.css">
+
+  <main class="conteudo-principal">
+    <div class="conteiner">
+
+      <nav class="caminho-navegacao" aria-label="Localização">
+        <a asp-controller="Biblioteca" asp-action="Index">Sua biblioteca</a>
+        <span>/</span>
+        <span class="atual">@Model.Nome</span>
+      </nav>
+
+      @if (TempData["Sucesso"] != null)
+      {
+        <div class="alerta alerta-sucesso">@TempData["Sucesso"]</div>
+      }
+      @if (TempData["Erro"] != null)
+      {
+        <div class="alerta alerta-erro">@TempData["Erro"]</div>
+      }
+
+      <section class="banner-favoritas">
+        <div class="capa-favoritas">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            @if (Model.EhFavoritas)
+            {
+              <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z"/>
+            }
+            else
+            {
+              <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+            }
+          </svg>
+        </div>
+
+        <div class="info-banner-favoritas">
+          <span class="etiqueta-colecao">@(Model.EhFavoritas ? "SUA COLEÇÃO" : "PLAYLIST")</span>
+          <h1>@Model.Nome</h1>
+          <p class="descricao-colecao">@(Model.EhFavoritas ? "As músicas que você curtiu, sempre por perto." : "Sua playlist personalizada.")</p>
+          <p class="meta-colecao">@Model.Musicas.Count @(Model.Musicas.Count == 1 ? "música" : "músicas")</p>
+
+          @if (!Model.EhFavoritas)
+          {
+            <div class="acoes-playlist">
+              <form asp-action="RenomearPlaylist" method="post" class="form-renomear">
+                <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist" />
+                <input type="text" name="nome" value="@Model.Nome" maxlength="100" required />
+                <button type="submit" class="botao-secundario">Renomear</button>
+              </form>
+
+              <form asp-action="ExcluirPlaylist" method="post" onsubmit="return confirm('Excluir esta playlist?');">
+                <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist" />
+                <button type="submit" class="botao-secundario botao-perigo">Excluir playlist</button>
+              </form>
+            </div>
+          }
+        </div>
+      </section>
+
+      <form method="get" class="barra-acoes-lista">
+        <div class="campo-busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input type="text" name="busca" value="@Model.Busca" placeholder="Buscar música ou artista para adicionar">
+          <button type="submit">Buscar</button>
+        </div>
+
+        <div class="seletor-ordenacao">
+          <select name="ordem" aria-label="Ordenar músicas" onchange="this.form.submit()">
+            <option value="titulo" selected="@(Model.Ordem == "titulo")">Título (A–Z)</option>
+            <option value="artista" selected="@(Model.Ordem == "artista")">Artista (A–Z)</option>
+          </select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+      </form>
+
+      @if (!string.IsNullOrWhiteSpace(Model.Busca))
+      {
+        <section class="bloco-resultados">
+          <h2 class="titulo-bloco">Resultados para “@Model.Busca”</h2>
+
+          <div class="tabela-musicas">
+            @if (Model.Resultados.Count == 0)
+            {
+              <p class="estado-vazio">Nenhuma música encontrada (ou todas já estão aqui).</p>
+            }
+            else
+            {
+              <div class="cabecalho-tabela">
+                <span>#</span>
+                <span>MÚSICA</span>
+                <span>ARTISTA</span>
+                <span class="alinhar-direita">AÇÕES</span>
+              </div>
+
+              for (var i = 0; i < Model.Resultados.Count; i++)
+              {
+                var musica = Model.Resultados[i];
+
+                <div class="linha-musica">
+                  <span class="numero-faixa">@(i + 1)</span>
+
+                  <div class="coluna-musica">
+                    <div class="miniatura-musica">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+                      </svg>
+                    </div>
+                    <div class="texto-musica">
+                      <strong>@musica.Titulo</strong>
+                    </div>
+                  </div>
+
+                  <div class="coluna-artista">@musica.Artista</div>
+
+                  <div class="coluna-acoes">
+                    <form asp-action="@acaoAdicionar" method="post">
+                      <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist" />
+                      <input type="hidden" name="idMusica" value="@musica.IdMusica" />
+                      <input type="hidden" name="busca" value="@Model.Busca" />
+                      <button type="submit" class="botao-adicionar">Adicionar</button>
+                    </form>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        </section>
+      }
+
+      <section class="secao-tabela">
+        <div class="tabela-musicas">
+          @if (Model.Musicas.Count == 0)
+          {
+            <p class="estado-vazio">
+              @(Model.EhFavoritas
+                ? "Você ainda não favoritou nenhuma música. Use a busca acima para encontrar e adicionar."
+                : "Esta playlist está vazia. Use a busca acima para adicionar músicas.")
+            </p>
+          }
+          else
+          {
+            <div class="cabecalho-tabela">
+              <span>#</span>
+              <span>MÚSICA</span>
+              <span>ARTISTA</span>
+              <span class="alinhar-direita">AÇÕES</span>
+            </div>
+
+            for (var i = 0; i < Model.Musicas.Count; i++)
+            {
+              var musica = Model.Musicas[i];
+
+              <div class="linha-musica">
+                <span class="numero-faixa">@(i + 1)</span>
+
+                <div class="coluna-musica">
+                  <div class="miniatura-musica">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+                    </svg>
+                  </div>
+                  <div class="texto-musica">
+                    <strong>@musica.Titulo</strong>
+                  </div>
+                </div>
+
+                <div class="coluna-artista">@musica.Artista</div>
+
+                <div class="coluna-acoes">
+                  <form asp-action="@acaoRemover" method="post">
+                    <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist" />
+                    <input type="hidden" name="idMusica" value="@musica.IdMusica" />
+                    <button type="submit" class="botao-remover">Remover</button>
+                  </form>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </section>
+
+    </div>
+  </main>
+
