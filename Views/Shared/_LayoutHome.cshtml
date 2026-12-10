@@ -78,7 +78,6 @@
         </div>
         <div class="info-curtidas">
           <strong>Músicas curtidas</strong>
-          <span>128 músicas</span>
         </div>
       </a>
 
@@ -90,7 +89,6 @@
               <div class="icone-curtidas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></div>
               <div class="info-curtidas">
                 <strong>@playlist</strong>
-                <span>12 músicas</span>
               </div>
             </a>
           </li>
@@ -116,12 +114,6 @@
       </label>
 
       <div class="perfil-usuario">
-        <button type="button" class="botao-notificacao" aria-label="Notificações">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-          </svg>
-        </button>
         <a asp-controller="Perfil" asp-action="Index" class="avatar-usuario" title="@nome">
           @if (!string.IsNullOrWhiteSpace(foto))
           {
@@ -141,11 +133,6 @@
 
   </main>
 
-  @* TEMPORÁRIO: só aparece em Development. Desloga o usuário de teste e volta para a Home do visitante. *@
-  @if (Env.IsDevelopment())
-  {
-    <a asp-controller="Home" asp-action="SairTeste" class="botao-teste">Sair (voltar à Home sem login)</a>
-  }
 
   <script src="~/js/sidebar.js"></script>
   <script src="~/js/carrossel.js"></script>

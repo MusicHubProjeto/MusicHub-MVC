@@ -155,13 +155,13 @@ public class HomeController : Controller
         ("Confia",               "Menos é Mais",         "/img/capa-Lapada.png"),
         ("Pescador",             "Menor MG",             "/img/capa-Pescador.png"),
         ("Pôr do Sol",           "Suel",                 "/img/capa-Vitamina.png"),
-        ("Imagina Só",           "Artista MusicHub",     "/img/capa-Imagina.png"),
-        ("Imprevisto",           "Artista MusicHub",     "/img/capa-Imprevisto.png"),
-        ("Pirogada Quente",      "Artista MusicHub",     "/img/capa-Quente.png"),
-        ("Girassol",             "Artista MusicHub",     "/img/capa-Girassol.png"),
-        ("Escada",               "Artista MusicHub",     "/img/capa-Escada.png"),
-        ("Tekit",                "Artista MusicHub",     "/img/capa-Tekit.png"),
-        ("Tenta Acreditar",      "Artista MusicHub",     "/img/capa-TentaAcreditar.png"),
+        ("Imagina Só",           "MC Zaquin",     "/img/capa-Imagina.png"),
+        ("Imprevisto",           "Yago Oproprio",     "/img/capa-Imprevisto.png"),
+        ("Pirocada Quente",      "MC Jvila",     "/img/capa-Quente.png"),
+        ("Girassol",             "IVYSON",     "/img/capa-Girassol.png"),
+        ("Escada",               "Pedro Sampaio",     "/img/capa-Escada.png"),
+        ("Tekit",                "Cafuné",     "/img/capa-Tekit.png"),
+        ("Tenta Acreditar",      "Ana Vitória",     "/img/capa-TentaAcreditar.png"),
     };
 
     // ---- ARTISTAS (10): nome, gênero e foto em wwwroot/img
@@ -206,31 +206,6 @@ public class HomeController : Controller
     //   /Home/SairTeste    -> desloga
     // ------------------------------------------------------------------
 
-    [HttpGet]
-    public async Task<IActionResult> EntrarTeste()
-    {
-        if (!_env.IsDevelopment()) return NotFound();
-
-        var claims = new List<Claim>
-        {
-            new(ClaimTypes.NameIdentifier, "0"),   // 0 = não existe no banco, então a Home usa o nome do cookie,
-            new(ClaimTypes.Name, "Ana Souza"),
-            new(ClaimTypes.Role, "Ouvinte")
-        };
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
-
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> SairTeste()
-    {
-        if (!_env.IsDevelopment()) return NotFound();
-
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return RedirectToAction(nameof(Index));
-    }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

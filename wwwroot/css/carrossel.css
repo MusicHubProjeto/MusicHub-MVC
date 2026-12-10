@@ -245,24 +245,6 @@
 .carrossel--cartao .cartao-album h4,
 .carrossel--cartao .cartao-album p { padding: 0 4px; }
 
-/* ---------- TEMPORÁRIO: botão para alternar entre as duas Homes (só em Development) ---------- */
-.botao-teste {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 300;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background-color: #f59e0b;
-  color: #111;
-  font-size: 0.78rem;
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s;
-}
-
-.botao-teste:hover { transform: translateY(-2px); }
-
 /* ---------- Avatar do topo (foto vinda do banco ou iniciais) ---------- */
 .avatar-usuario .avatar-iniciais {
   width: 36px;

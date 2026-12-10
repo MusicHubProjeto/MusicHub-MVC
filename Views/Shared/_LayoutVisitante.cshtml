@@ -68,11 +68,6 @@
     </div>
   </footer>
 
-  @* TEMPORÁRIO: só aparece em Development. Entra como usuário de teste para você ver a Home com login. *@
-  @if (Env.IsDevelopment())
-  {
-    <a asp-controller="Home" asp-action="EntrarTeste" class="botao-teste">Ver Home com login (teste)</a>
-  }
 
   <script src="~/js/carrossel.js"></script>
   @await RenderSectionAsync("Scripts", required: false)
