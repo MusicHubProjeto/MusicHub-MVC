@@ -30,6 +30,7 @@ namespace MusicHubMVC.Controllers
         [HttpGet]
         public IActionResult Index(string painel = "login")
         {
+            
             ViewBag.Painel = painel;
             return View(new LoginCadastroViewModels());
         }

@@ -1,106 +1,161 @@
+
 @model MusicHubMVC.ViewModels.BibliotecaIndexViewModel
 
 @{
     Layout = "_LayoutHome";
-    ViewData["Title"] = "Suas playlists";
+    ViewData["Title"] = "Sua biblioteca";
 }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="~/css/biblioteca.css">
+@section Estilos {
+    <link rel="stylesheet" href="~/css/biblioteca.css" asp-append-version="true" />
+}
 
-<main class="conteudo-principal">
-  <div class="conteiner">
+<div class="pagina-biblioteca">
+    <div class="conteiner">
 
-    <nav class="caminho-navegacao" aria-label="Localização">
-      <span>Sua biblioteca</span>
-      <span>/</span>
-      <span class="atual">Playlists</span>
-    </nav>
+        <!-- Localização -->
+        <nav class="caminho-navegacao" aria-label="Localização">
+            <span>Sua biblioteca</span>
+            <span>/</span>
+            <span class="atual">Playlists</span>
+        </nav>
 
-    @if (TempData["Sucesso"] != null)
-    {
-      <div class="alerta alerta-sucesso">@TempData["Sucesso"]</div>
-    }
-    @if (TempData["Erro"] != null)
-    {
-      <div class="alerta alerta-erro">@TempData["Erro"]</div>
-    }
-
-    <section class="cabecalho-pagina">
-      <div>
-        <h1>Suas playlists</h1>
-        <p>Todas as suas coleções, em um só lugar.</p>
-      </div>
-
-      <form asp-action="CriarPlaylist" method="post" class="form-nova-playlist">
-        <input type="text" name="nome" maxlength="100" placeholder="Nome da nova playlist" required>
-        <button type="submit" class="botao-nova-playlist">
-          <span>+</span> Nova Playlist
-        </button>
-      </form>
-    </section>
-
-    <form method="get" class="barra-ferramentas">
-      <div class="campo-busca">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <input type="text" name="busca" value="@Model.Busca" placeholder="Buscar nas suas playlists">
-      </div>
-
-      <div class="controles-ordenacao">
-        <span class="contador-playlists">@Model.Playlists.Count @(Model.Playlists.Count == 1 ? "playlist" : "playlists")</span>
-
-        <div class="seletor-ordenacao">
-          <select name="ordem" aria-label="Ordenar playlists" onchange="this.form.submit()">
-            <option value="recentes" selected="@(Model.Ordem == "recentes")">Mais recentes primeiro</option>
-            <option value="antigas" selected="@(Model.Ordem == "antigas")">Mais antigas primeiro</option>
-            <option value="alfabetica" selected="@(Model.Ordem == "alfabetica")">Ordem alfabética (A–Z)</option>
-          </select>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
-        </div>
-      </div>
-    </form>
-
-    <section class="grade-playlists">
-
-      <a asp-action="Favoritas" class="cartao-playlist">
-        <div class="capa-playlist">
-          <div class="capa-playlist-vazia capa-playlist-favoritas">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z"/>
-            </svg>
-          </div>
-        </div>
-        <h3>Favoritas</h3>
-        <p>@Model.TotalFavoritas @(Model.TotalFavoritas == 1 ? "faixa" : "faixas")</p>
-      </a>
-
-      @foreach (var playlist in Model.Playlists)
-      {
-        <a asp-action="Playlist" asp-route-id="@playlist.IdPlaylist" class="cartao-playlist">
-          <div class="capa-playlist">
-            <div class="capa-playlist-vazia">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-              </svg>
+        <!-- Mensagens -->
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="alerta alerta-sucesso">
+                @TempData["Sucesso"]
             </div>
-          </div>
-          <h3>@playlist.Nome</h3>
-          <p>@playlist.TotalMusicas @(playlist.TotalMusicas == 1 ? "faixa" : "faixas")</p>
-        </a>
-      }
-    </section>
+        }
 
-    @if (Model.Playlists.Count == 0)
-    {
-      <p class="estado-vazio">Nenhuma playlist encontrada. Crie uma pelo campo acima.</p>
-    }
+        @if (TempData["Erro"] != null)
+        {
+            <div class="alerta alerta-erro">
+                @TempData["Erro"]
+            </div>
+        }
 
-  </div>
-</main>
+        <!-- Título -->
+        <section class="cabecalho-pagina">
+            <div>
+                <h1>Suas playlists</h1>
+                <p>Todas as suas coleções, em um só lugar.</p>
+            </div>
+        </section>
+
+        <!-- Pesquisa e criação de playlist -->
+        <div class="barra-ferramentas">
+
+            <!-- Pesquisa -->
+            <form method="get" class="form-busca-playlists">
+
+                <div class="campo-busca">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M20 20l-3.5-3.5" />
+                    </svg>
+
+                    <input type="text"
+                           name="busca"
+                           value="@Model.Busca"
+                           placeholder="Buscar nas suas playlists"
+                           autocomplete="off" />
+                </div>
+
+            </form>
+
+            <!-- Criar playlist -->
+            <form asp-action="CriarPlaylist"
+                  method="post"
+                  class="form-nova-playlist">
+
+                @Html.AntiForgeryToken()
+
+                <input type="text"
+                       name="nome"
+                       maxlength="100"
+                       placeholder="Nome da nova playlist"
+                       required />
+
+                <button type="submit" class="botao-nova-playlist">
+                    <span>+</span>
+                    Nova Playlist
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Playlists -->
+        <section class="grade-playlists">
+
+            <!-- Favoritas -->
+            <a asp-action="Favoritas" class="cartao-playlist">
+
+                <div class="capa-playlist">
+                    <div class="capa-playlist-vazia capa-playlist-favoritas">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+                            <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z" />
+                        </svg>
+
+                    </div>
+                </div>
+
+                <h3>Favoritas</h3>
+
+                <p>
+                    @Model.TotalFavoritas
+                    @(Model.TotalFavoritas == 1 ? "faixa" : "faixas")
+                </p>
+
+            </a>
+
+            <!-- Playlists criadas -->
+            @foreach (var playlist in Model.Playlists)
+            {
+                <a asp-action="Playlist"
+                   asp-route-id="@playlist.IdPlaylist"
+                   class="cartao-playlist">
+
+                    <div class="capa-playlist">
+
+                        <div class="capa-playlist-vazia">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="currentColor"
+                                 aria-hidden="true">
+                                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <h3>@playlist.Nome</h3>
+
+                    <p>
+                        @playlist.TotalMusicas
+                        @(playlist.TotalMusicas == 1 ? "faixa" : "faixas")
+                    </p>
+
+                </a>
+            }
+
+        </section>
+
+        <!-- Estado vazio -->
+        @if (Model.Playlists.Count == 0)
+        {
+            <p class="estado-vazio">
+                Nenhuma playlist encontrada. Crie uma pelo campo acima.
+            </p>
+        }
+
+    </div>
+</div>
