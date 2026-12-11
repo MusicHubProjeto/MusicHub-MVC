@@ -1,0 +1,62 @@
+@{
+    // Nome, foto e iniciais do usuário logado (a view do Perfil preenche com o que veio do banco)
+    var nome = ViewData["NomeCompleto"]?.ToString() ?? User.Identity?.Name ?? "";
+    var foto = ViewData["Foto"]?.ToString();
+    var iniciais = ViewData["Iniciais"]?.ToString() ?? "?";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub - @ViewData["Title"]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/perfil.css">
+  <link rel="shortcut icon" href="~/img/Logo1.svg">
+</head>
+<body>
+
+  <!-- Barra de navegação superior -->
+  <header class="barra-navegacao">
+    <div class="conteiner conteudo-navegacao">
+      <div class="esquerda-navegacao">
+        <a asp-controller="Home" asp-action="Index" class="titulo-secao-nav">Sua música</a>
+
+        <nav class="links-navegacao">
+          <a asp-controller="Home" asp-action="Index">Início</a>
+          <a asp-controller="Home" asp-action="Index" asp-fragment="lancamentos">Explorar</a>
+          <a asp-controller="Biblioteca" asp-action="Index">Playlists</a>
+          <a asp-controller="Biblioteca" asp-action="Favoritas">Favoritas</a>
+        </nav>
+      </div>
+
+      <div class="direita-navegacao">
+        <span class="selo-gratuito">100% gratuita</span>
+
+        <a asp-controller="Perfil" asp-action="Index" class="perfil-topo">
+          @if (!string.IsNullOrWhiteSpace(foto))
+          {
+            <img src="@Url.Content(foto)" class="avatar-topo" alt="@nome">
+          }
+          else
+          {
+            <span class="avatar-topo avatar-topo--iniciais">@iniciais</span>
+          }
+          <div class="info-topo">
+            <strong>@nome</strong>
+            <span>Meu perfil</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    @RenderBody()
+  </main>
+
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

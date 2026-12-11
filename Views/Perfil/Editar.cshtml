@@ -1,0 +1,128 @@
+@model MusicHubMVC.ViewModels.EditarPerfilViewModel
+@{
+    Layout = "_LayoutPerfil";
+    ViewData["Title"] = "Editar perfil";
+
+    // O layout usa estes valores para desenhar o avatar do topo
+    ViewData["NomeCompleto"] = Model.Nome;
+    ViewData["Foto"] = Model.CaminhoFoto;
+    ViewData["Iniciais"] = Model.Iniciais;
+}
+
+<div class="conteiner">
+  <nav class="caminho-navegacao" aria-label="Localização">
+    <a asp-controller="Perfil" asp-action="Index">Perfil</a>
+    <span>/</span>
+    <span class="atual">Editar perfil</span>
+  </nav>
+
+  <header class="cabecalho-edicao">
+    <h1>Editar perfil</h1>
+    <p>Atualize seu nome, e-mail, foto e senha.</p>
+  </header>
+
+  <form asp-controller="Perfil" asp-action="Editar" method="post" enctype="multipart/form-data" novalidate>
+    @Html.AntiForgeryToken()
+
+    @if (ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+    {
+      <div class="erro-geral" role="alert">Confira os campos destacados abaixo.</div>
+    }
+
+    <div class="grade-edicao">
+
+      <!-- Coluna da foto -->
+      <section class="cartao-edicao cartao-foto">
+        <h2>Foto de perfil</h2>
+        <p class="descricao-cartao">Ela aparece no seu perfil e na Home.</p>
+
+        <label for="foto" id="campo-foto" class="campo-foto" title="Clique para escolher uma foto">
+          @if (!string.IsNullOrWhiteSpace(Model.CaminhoFoto))
+          {
+            <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto atual" class="foto-atual" id="foto-atual">
+          }
+          else
+          {
+            <span class="campo-foto-iniciais" id="foto-iniciais">@Model.Iniciais</span>
+          }
+          <span class="campo-foto-dica">Trocar foto</span>
+        </label>
+
+        <input type="file" id="foto" name="Foto" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        <label for="foto" class="botao-upload">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Escolher foto
+        </label>
+        <p class="nome-arquivo" id="nome-arquivo"></p>
+        <p class="ajuda-foto">JPG, PNG ou WEBP · até 2 MB</p>
+        <span asp-validation-for="Foto" class="erro-campo"></span>
+
+        @if (!string.IsNullOrWhiteSpace(Model.CaminhoFoto))
+        {
+          <label class="opcao-remover">
+            <input type="checkbox" asp-for="RemoverFoto"> Remover minha foto
+          </label>
+        }
+      </section>
+
+      <!-- Coluna dos dados -->
+      <div class="coluna-edicao">
+
+        <section class="cartao-edicao">
+          <h2>Informações pessoais</h2>
+          <p class="descricao-cartao">Seu nome e o e-mail que você usa para entrar.</p>
+
+          <div class="grupo-campo">
+            <label asp-for="Nome">Nome</label>
+            <input asp-for="Nome" maxlength="100" autocomplete="name" placeholder="Seu nome">
+            <span asp-validation-for="Nome" class="erro-campo"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label asp-for="Email">E-mail</label>
+            <input asp-for="Email" type="email" maxlength="100" autocomplete="email" placeholder="voce@email.com">
+            <span asp-validation-for="Email" class="erro-campo"></span>
+          </div>
+        </section>
+
+        <section class="cartao-edicao">
+          <h2>Alterar senha</h2>
+          <p class="descricao-cartao">Deixe em branco para manter a senha atual.</p>
+
+          <div class="grupo-campo">
+            <label asp-for="SenhaAtual">Senha atual</label>
+            <input asp-for="SenhaAtual" autocomplete="current-password">
+            <span asp-validation-for="SenhaAtual" class="erro-campo"></span>
+          </div>
+
+          <div class="grade-dois-campos">
+            <div class="grupo-campo">
+              <label asp-for="NovaSenha">Nova senha</label>
+              <input asp-for="NovaSenha" autocomplete="new-password">
+              <span asp-validation-for="NovaSenha" class="erro-campo"></span>
+            </div>
+
+            <div class="grupo-campo">
+              <label asp-for="ConfirmarSenha">Confirmar nova senha</label>
+              <input asp-for="ConfirmarSenha" autocomplete="new-password">
+              <span asp-validation-for="ConfirmarSenha" class="erro-campo"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="acoes-edicao">
+          <a asp-controller="Perfil" asp-action="Index" class="botao-cancelar">Cancelar</a>
+          <button type="submit" class="botao-salvar">Salvar alterações</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+@section Scripts {
+  <script src="~/js/exibicao-foto-perfil.js"></script>
+}

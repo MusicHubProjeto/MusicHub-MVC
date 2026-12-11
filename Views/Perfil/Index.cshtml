@@ -1,0 +1,95 @@
+@model MusicHubMVC.ViewModels.PerfilViewModel
+@{
+    Layout = "_LayoutPerfil";
+    ViewData["Title"] = "Perfil";
+
+    // O layout usa estes valores para desenhar o avatar do topo
+    ViewData["NomeCompleto"] = Model.Nome;
+    ViewData["Foto"] = Model.CaminhoFoto;
+    ViewData["Iniciais"] = Model.Iniciais;
+}
+
+<div class="conteiner">
+  @if (TempData["Sucesso"] != null)
+  {
+    <div class="aviso-sucesso" role="status">@TempData["Sucesso"]</div>
+  }
+
+  <!-- Caminho de navegação -->
+  <nav class="caminho-navegacao" aria-label="Localização">
+    <a asp-controller="Biblioteca" asp-action="Index">Sua biblioteca</a>
+    <span>/</span>
+    <span class="atual">Perfil</span>
+  </nav>
+
+  <!-- Cartão principal do perfil -->
+  <section class="cartao-perfil">
+    <div class="dados-perfil">
+      @if (!string.IsNullOrWhiteSpace(Model.CaminhoFoto))
+      {
+        <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto de @Model.Nome" class="foto-perfil">
+      }
+      else
+      {
+        <div class="foto-perfil foto-perfil--iniciais" aria-label="Sem foto de perfil">@Model.Iniciais</div>
+      }
+
+      <div class="texto-perfil">
+        <span class="etiqueta-perfil">@Model.TipoDescricao</span>
+        <h1>@Model.Nome</h1>
+        <p class="email-perfil">@Model.Email</p>
+        <p class="bio-perfil">Sua música, suas coleções, do seu jeito.</p>
+      </div>
+    </div>
+
+    <a asp-controller="Perfil" asp-action="Editar" class="botao-editar-perfil">Editar perfil</a>
+  </section>
+
+  <!-- Estatísticas (contadas no banco) -->
+  <section class="grade-estatisticas grade-estatisticas--dois">
+    <div class="cartao-estatistica">
+      <strong>@Model.QtdPlaylists</strong>
+      <h3>@(Model.QtdPlaylists == 1 ? "Playlist criada" : "Playlists criadas")</h3>
+      <p>Suas coleções pessoais</p>
+    </div>
+
+    <div class="cartao-estatistica">
+      <strong>@Model.QtdFavoritas</strong>
+      <h3>@(Model.QtdFavoritas == 1 ? "Música favoritada" : "Músicas favoritadas")</h3>
+      <p>As faixas que você mais gosta</p>
+    </div>
+
+  </section>
+
+  <!-- Suas playlists -->
+  <section id="playlists" class="secao-playlists">
+    <div class="cabecalho-playlists">
+      <div>
+        <h2>Suas playlists</h2>
+        <p>Feitas por você, para cada momento.</p>
+      </div>
+      <a asp-controller="Biblioteca" asp-action="Index" class="link-todas-playlists">Ver todas as playlists <span>&rarr;</span></a>
+    </div>
+
+    @if (Model.Playlists.Count == 0)
+    {
+      <p class="estado-vazio-perfil">Você ainda não criou nenhuma playlist.</p>
+    }
+    else
+    {
+      <div class="grade-playlists">
+        @foreach (var playlist in Model.Playlists)
+        {
+          <a asp-controller="Biblioteca" asp-action="Playlist" asp-route-id="@playlist.IdPlaylist" class="cartao-playlist">
+            @* O banco ainda não guarda capa de playlist: mostra um quadro com a inicial do nome *@
+            <div class="capa-playlist capa-playlist--padrao">
+              <span>@playlist.Nome.Substring(0, 1).ToUpper()</span>
+            </div>
+            <h4>@playlist.Nome</h4>
+            <p>@playlist.QtdMusicas @(playlist.QtdMusicas == 1 ? "faixa" : "faixas") &bull; Criada por você</p>
+          </a>
+        }
+      </div>
+    }
+  </section>
+</div>

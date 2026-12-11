@@ -6,7 +6,7 @@
 <!-- Cartão Principal do Perfil -->
       <section class="cartao-perfil">
         <div class="dados-perfil">
-          <img src="../VisaoAdm.imgs/fotoMoco.png" class="foto-perfil">
+          <img src="~/img/fotoMoco.png" class="foto-perfil">
 
           <div class="texto-perfil">
             <span class="etiqueta-perfil">PERFIL DO USUÁRIO</span>
@@ -16,11 +16,11 @@
           </div>
         </div>
 
-        <button type="button" class="botao-editar-perfil">Editar perfil</button>
+        <a asp-controller="Perfil" asp-action="Editar" class="botao-editar-perfil">Editar perfil</a>
       </section>
 
 <!-- Grade de Estatísticas -->
-      <section class="grade-estatisticas">
+      <section class="grade-estatisticas grade-estatisticas--dois">
         <div class="cartao-estatistica">
           <strong>6</strong>
           <h3>Playlists criadas</h3>
@@ -31,12 +31,6 @@
           <strong>7</strong>
           <h3>Músicas favoritadas</h3>
           <p>As faixas que você mais gosta</p>
-        </div>
-
-        <div class="cartao-estatistica">
-          <strong>100%</strong>
-          <h3>Gratuito</h3>
-          <p>Música para todos, sem limites</p>
         </div>
       </section>
 
