@@ -80,7 +80,7 @@
 
         <div class="topo-aside">
 
-            <a asp-controller="Usuario" asp-action="Listar" class="marca-admin">
+            <a asp-controller="Admin" asp-action="Inicio" class="marca-admin">
 
                 <img src="~/img/Logo MusicHub 4 (3).svg" alt="Logo MusicHub" class="icone-marca">
 
@@ -98,9 +98,22 @@
 
             <nav class="menu-admin">
 
+                <a asp-controller="Admin" asp-action="Inicio" class="item-menu">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                        <path
+                        d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    
+                    <span>Início</span>
+                </a>
+
                 <a asp-controller="Usuario" asp-action="Listar" class="item-menu">
 
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                         <circle cx="9" cy="7" r="4" />
                         <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -113,7 +126,8 @@
 
                 <a asp-controller="Musica" asp-action="Listar" class="item-menu ativo">
 
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8">
                         <path d="M9 18V5l12-2v13" />
                         <circle cx="6" cy="18" r="3" />
                         <circle cx="18" cy="16" r="3" />
@@ -125,7 +139,8 @@
 
                 <a asp-controller="Artista" asp-action="Listar" class="item-menu">
 
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8">
                         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
                         <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                         <line x1="12" y1="19" x2="12" y2="22" />
@@ -179,9 +194,11 @@
             <div class="direita-topo-admin">
 
                 <button type="button" class="botao-notificacao" aria-label="Notificações">
-
-                Notificações
-
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
                 </button>
 
                 <div class="perfil-admin">
@@ -255,7 +272,8 @@
                     <div class="topo-metrica">
                         <span>Total de músicas</span>
 
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
                             <path d="M9 18V5l12-2v13" />
                             <circle cx="6" cy="18" r="3" />
                             <circle cx="18" cy="16" r="3" />
@@ -271,7 +289,8 @@
                     <div class="topo-metrica">
                         <span>Músicas ativas</span>
 
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
                             <path d="M9 18V5l12-2v13" />
                             <circle cx="6" cy="18" r="3" />
                             <circle cx="18" cy="16" r="3" />
@@ -287,7 +306,8 @@
                     <div class="topo-metrica">
                         <span>Músicas inativas</span>
 
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
                             <path d="M9 18V5l12-2v13" />
                             <circle cx="6" cy="18" r="3" />
                             <circle cx="18" cy="16" r="3" />
@@ -441,19 +461,22 @@
 
                                 </a>
 
-                                <form asp-controller="Musica" asp-action="Excluir" asp-route-id="@musica.IdMusica" onsubmit="return confirm('Tem certeza que deseja excluir @musica.Titulo?')">
+                                <form asp-controller="Musica" asp-action="Excluir" asp-route-id="@musica.IdMusica"
+                                      onsubmit="return confirm('Tem certeza que deseja excluir @musica.Titulo?')">
                                    
 
-                                    <button type="submit" class="botao-acao-tabela remover" class="botao-acao-tabela remover" title="Excluir" aria-label="Excluir @musica.Titulo" method="post">
+                                    <button type="submit" class="botao-acao-tabela remover" class="botao-acao-tabela remover"
+                                            title="Excluir" aria-label="Excluir @musica.Titulo" method="post">
 
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         stroke-width="1.8">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="1.8">
 
-                                        <polyline points="3 6 5 6 21 6" />
+                                            <polyline points="3 6 5 6 21 6" />
 
-                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                            <path
+                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
 
-                                    </svg>
+                                        </svg>
 
                                     </button>
 
@@ -491,8 +514,7 @@
                             {
                                 <a asp-controller="Musica" asp-action="Listar" asp-route-busca="@busca"
                                    asp-route-status="@status" asp-route-genero="@generoFiltro"
-                                   asp-route-pagina="@(paginaAtual - 1)" class="pagina-seta"
-                                   aria-label="Página anterior">
+                                   asp-route-pagina="@(paginaAtual - 1)" class="pagina-seta" aria-label="Página anterior">
 
                                     &lsaquo;
 
@@ -513,8 +535,8 @@
                                 )
                                 {
                                     <a asp-controller="Musica" asp-action="Listar" asp-route-busca="@busca"
-                                       asp-route-status="@status" asp-route-genero="@generoFiltro"
-                                       asp-route-pagina="@i" class="pagina-numero">
+                                       asp-route-status="@status" asp-route-genero="@generoFiltro" asp-route-pagina="@i"
+                                       class="pagina-numero">
 
                                         @i
 
@@ -534,8 +556,7 @@
                             {
                                 <a asp-controller="Musica" asp-action="Listar" asp-route-busca="@busca"
                                    asp-route-status="@status" asp-route-genero="@generoFiltro"
-                                   asp-route-pagina="@(paginaAtual + 1)" class="pagina-seta"
-                                   aria-label="Próxima página">
+                                   asp-route-pagina="@(paginaAtual + 1)" class="pagina-seta" aria-label="Próxima página">
 
                                     &rsaquo;
 
