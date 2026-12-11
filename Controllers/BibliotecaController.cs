@@ -8,7 +8,7 @@ using MusicHubMVC.ViewModels;
 
 namespace MusicHubMVC.Controllers;
 
-
+[Authorize]
 public class BibliotecaController : Controller
 {
     private readonly AppDbContext _context;
