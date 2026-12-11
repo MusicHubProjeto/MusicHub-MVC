@@ -39,6 +39,11 @@ public class HomeController : Controller
         return View("Visitante", await MontarHomeVisitante());
     }
 
+    public IActionResult SobreNos()
+    {
+        return View();
+    }
+
     // ============================================================
     // BUSCAR MÚSICAS NO BANCO
     // ============================================================

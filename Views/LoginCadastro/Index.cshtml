@@ -65,7 +65,7 @@
               <p class="dica-campo">@mensagem</p>
             }
 
-            <form asp-controller="Account" asp-action="Logar" method="post" class="formulario-login">
+            <form asp-controller="LoginCadastro" asp-action="Logar" method="post" class="formulario-login">
               <div asp-validation-summary="ModelOnly" class="dica-campo"></div>
               <div class="grupo-campo">
                 <label for="login-usuario">E-mail ou nome de usuário</label>
@@ -134,7 +134,7 @@
     <h2>Crie sua conta.</h2>
     <p class="subtitulo-formulario">É grátis. É fácil. É o seu MusicHub.</p>
 
-    <form asp-controller="Account" asp-action="Cadastro" method="post" class="formulario-cadastro">
+    <form asp-controller="LoginCadastro" asp-action="Cadastro" method="post" class="formulario-cadastro">
       <div asp-validation-summary="ModelOnly" class="dica-campo"></div>
 
       <div class="grupo-campo">
