@@ -1,179 +1,99 @@
-@using System.Data
 @{
     ViewData["Title"] = "Sobre-Nós";
+    Layout = User.Identity?.IsAuthenticated == true ? "_LayoutHome" : "_LayoutVisitante";
 }
-<body>
 
-  <!-- Cabeçalho / Barra de Navegação -->
-  <header class="barra-navegacao">
-    <div class="conteiner conteudo-navegacao">
-      <a href="index.html" class="marca">
-        <img src="../VisaoAdm.imgs/Logo1.svg" alt="Logo MusicHub" class="icone-marca">
-        <span>MusicHub</span>
-      </a>
+@section Estilos {
+  <link rel="stylesheet" href="~/css/sobreNos.css">
+}
 
-      <nav class="links-navegacao">
-        <a href="index.html">Explorar</a>
-        <a href="sobre.html" class="ativo">Sobre nós</a>
-      </nav>
+<section class="secao-destaque">
+  <div class="conteiner grade-destaque">
+    <div class="texto-destaque">
+      <span class="selo-roxo">MUITO ALÉM DO PLAY</span>
+      <h1>A música conecta.<br>A gente aproxima.</h1>
+      <p class="subtitulo-destaque">
+        O MusicHub nasceu para encurtar a distância entre quem cria e quem sente. Aqui, cada descoberta é uma nova conexão.
+      </p>
+    </div>
 
-      <div class="acoes-navegacao">
-        <a href="login.html" class="botao-entrar">Entrar</a>
-        <a href="cadastro.html" class="botao-principal">Cadastrar-se</a>
+    <div class="visual-ondas">
+      <div class="circulo-ondas">
+        <span class="barra-onda b1"></span>
+        <span class="barra-onda b2"></span>
+        <span class="barra-onda b3"></span>
+        <span class="barra-onda b4"></span>
+        <span class="barra-onda b5"></span>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-   
-    <section class="secao-destaque">
-      <div class="conteiner grade-destaque">
-        <div class="texto-destaque">
-          <span class="selo-roxo">MUITO ALÉM DO PLAY</span>
-          <h1>A música conecta.<br>A gente aproxima.</h1>
-          <p class="subtitulo-destaque">
-            O MusicHub nasceu para encurtar a distância entre quem cria e quem sente. Aqui, cada descoberta é uma nova conexão.
-          </p>
-        </div>
-
-        <div class="visual-ondas">
-          <div class="circulo-ondas">
-            <span class="barra-onda b1"></span>
-            <span class="barra-onda b2"></span>
-            <span class="barra-onda b3"></span>
-            <span class="barra-onda b4"></span>
-            <span class="barra-onda b5"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Métricas -->
-    <section class="secao-metricas">
-      <div class="conteiner">
-        <div class="grade-metricas">
-          <div class="cartao-metrica">
-            <strong>12 mil+</strong>
-            <span>pessoas no mesmo ritmo</span>
-          </div>
-
-          <div class="cartao-metrica">
-            <strong>2 milhões+</strong>
-            <span>músicas para descobrir</span>
-          </div>
-
-          <div class="cartao-metrica">
-            <strong>1.284</strong>
-            <span>artistas e novas vozes</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Nossa História -->
-    <section class="secao-historia">
-      <div class="conteiner grade-historia">
-        <div class="imagem-historia">
-          <img 
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" 
-            alt="Arquitetura urbana iluminada em azul"
-          >
-        </div>
-
-        <div class="conteudo-historia">
-          <span class="selo-roxo">NOSSA HISTÓRIA</span>
-          <h2>Feito de pessoas.<br>Movido por música.</h2>
-          <p class="destaque-historia">
-            Começamos com uma ideia simples: descobrir música deveria ser tão bom quanto ouvi-la.
-          </p>
-          <p class="descricao-historia">
-            Criamos um espaço onde grandes nomes e novos talentos dividem o mesmo palco. Com curadoria humana e tecnologia, transformamos o próximo play em uma experiência pessoal.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Equipe (Quem dá o tom) -->
-    <section class="secao-equipe">
-      <div class="conteiner">
-        <div class="cabecalho-equipe">
-          <h2>Quem dá o tom</h2>
-          <p>Uma equipe pequena. Uma paixão que não cabe no fone.</p>
-        </div>
-
-        <div class="grade-equipe">
-          <!-- Membro 1 -->
-          <article class="cartao-membro">
-            <div class="topo-membro">
-              <img 
-                src="../VisaoAdm.imgs/cantor1.png"  
-                class="foto-membro"
-              >
-              <span class="numero-membro">01</span>
-            </div>
-            <div class="info-membro">
-              <h3>Zé neto e Cristiano</h3>
-              <p>Fundadora &amp; direção criativa</p>
-            </div>
-          </article>
-
-          <!-- Membro 2 -->
-          <article class="cartao-membro">
-            <div class="topo-membro">
-              <img 
-                src="../VisaoAdm.imgs/cantor2.png" 
-                class="foto-membro"
-              >
-              <span class="numero-membro">02</span>
-            </div>
-            <div class="info-membro">
-              <h3>Beyoncee</h3>
-              <p>Tecnologia &amp; produto</p>
-            </div>
-          </article>
-
-          <!-- Membro 3 -->
-          <article class="cartao-membro">
-            <div class="topo-membro">
-              <img 
-                src="../VisaoAdm.imgs/cantor3.png" 
-            
-                class="foto-membro"
-              >
-              <span class="numero-membro">03</span>
-            </div>
-            <div class="info-membro">
-              <h3>Anitta</h3>
-              <p>Curadoria &amp; comunidade</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Rodapé -->
-  <footer class="rodape">
-    <div class="conteiner conteudo-rodape">
-      <div class="marca-rodape">
-        <a href="index.html" class="marca">
-          <img src="../VisaoAdm.imgs/Logo1.svg" alt="Logo MusicHub" class="icone-marca">
-          <span>MusicHub</span>
-        </a>
-        <p class="slogan">A vida acontece no play.</p>
+<!-- Seção Métricas -->
+<section class="secao-metricas">
+  <div class="conteiner">
+    <div class="grade-metricas">
+      <div class="cartao-metrica">
+        <strong>12 mil+</strong>
+        <span>pessoas no mesmo ritmo</span>
       </div>
 
-      <div class="direita-rodape">
-        <nav class="links-rodape">
-          <a href="sobre.html">Sobre nós</a>
-          <a href="#privacidade">Privacidade</a>
-          <a href="#termos">Termos</a>
-          <a href="#ajuda">Ajuda</a>
-        </nav>
-        <p class="direitos-autorais">&copy; 2026 MusicHub. Todos os direitos reservados.</p>
+      <div class="cartao-metrica">
+        <strong>2 milhões+</strong>
+        <span>músicas para descobrir</span>
+      </div>
+
+      <div class="cartao-metrica">
+        <strong>1.284</strong>
+        <span>artistas e novas vozes</span>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-</body>
-</html>
+<!-- Seção Nossa História -->
+<section class="secao-historia">
+  <div class="conteiner grade-historia">
+    <div class="imagem-historia">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"
+        alt="Arquitetura urbana iluminada em azul">
+    </div>
+
+    <div class="conteudo-historia">
+      <span class="selo-roxo">NOSSA HISTÓRIA</span>
+      <h2>Feito de pessoas.<br>Movido por música.</h2>
+      <p class="destaque-historia">
+        Começamos com uma ideia simples: descobrir música deveria ser tão bom quanto ouvi-la.
+      </p>
+      <p class="descricao-historia">
+        Criamos um espaço onde grandes nomes e novos talentos dividem o mesmo palco. Com curadoria humana e tecnologia, transformamos o próximo play em uma experiência pessoal.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Seção Equipe (Quem dá o tom) -->
+<section class="secao-equipe">
+  <div class="conteiner">
+    <div class="cabecalho-equipe">
+      <h2>Quem dá o tom</h2>
+      <p>Uma equipe pequena. Uma paixão que não cabe no fone.</p>
+    </div>
+
+    <div class="grade-equipe">
+      <!-- Membro 1 -->
+      <article class="cartao-membro">
+        <div class="topo-membro">
+          <img src="~/img/cantor1.png" alt="Zé Neto e Cristiano" class="foto-membro">
+          <span class="numero-membro">01</span>
+        </div>
+        <div class="info-membro">
+          <h3>Zé neto e Cristiano</h3>
+          <p>Fundadora &amp; direção criativa</p>
+        </div>
+      </article>
+
+      <!-- Membro 2 -->
+      <article class="cartao-membro">
+        <div class="topo-membro">

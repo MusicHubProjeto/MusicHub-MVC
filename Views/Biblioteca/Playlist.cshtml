@@ -1,16 +1,20 @@
 @model MusicHubMVC.ViewModels.PlaylistViewModel
+
 @{
+    Layout = "_LayoutHome";
     ViewData["Title"] = Model.Nome;
+
     var acaoAdicionar = Model.EhFavoritas ? "FavoritarMusica" : "AdicionarMusica";
     var acaoRemover = Model.EhFavoritas ? "DesfavoritarMusica" : "RemoverMusica";
 }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="~/css/playlist.css">
 
-  <main class="conteudo-principal">
+>
+@section Estilos {
+  <link rel="stylesheet" href="~/css/playlist.css" />
+}
+
+
     <div class="conteiner">
 
       <nav class="caminho-navegacao" aria-label="Localização">

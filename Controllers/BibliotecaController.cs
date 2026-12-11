@@ -77,6 +77,9 @@ public class BibliotecaController : Controller
         return View(model);
     }
 
+
+ 
+
     // ---------------------------------------------------------------
     // GET: /Biblioteca/Favoritas  -> músicas da tabela FavoritarMusica
     // ---------------------------------------------------------------
