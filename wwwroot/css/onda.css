@@ -1,0 +1,48 @@
+/* Fundo de onda animado da área principal (usado na Home logada e na do visitante) */
+.conteudo-principal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* "fixed": a onda fica sempre no rodapé da JANELA (não da página inteira),
+   então aparece mesmo com a Home bem comprida */
+.fundo-onda {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--roxo-principal);
+}
+
+.fundo-onda svg {
+  position: absolute;
+  left: 0;
+  bottom: -24px;
+  width: 200%;
+  height: min(38%, 340px);
+  opacity: 0.20;
+  animation: onda 9s linear infinite, balanco 3.5s ease-in-out infinite alternate;
+}
+
+.fundo-onda svg:nth-child(2) {
+  height: min(28%, 260px);
+  opacity: 0.13;
+  animation-duration: 14s, 5s;
+  animation-direction: reverse, alternate;
+}
+
+@keyframes onda { to { transform: translateX(-50%); } }
+@keyframes balanco { from { translate: 0 0; } to { translate: 0 -22px; } }
+
+.fundo-onda svg { will-change: transform; }
+
+/* Quem pediu "menos animação" no sistema (Windows: Configurações > Acessibilidade > Efeitos visuais)
+   recebe a onda bem mais lenta e suave, em vez de parada */
+@media (prefers-reduced-motion: reduce) {
+  .fundo-onda svg { animation-duration: 45s, 12s; }
+  .fundo-onda svg:nth-child(2) { animation-duration: 70s, 16s; }
+}
+
+/* Páginas sem barra de player fixa: não reserva espaço no rodapé */
+body.sem-player { --altura-player: 0px; }

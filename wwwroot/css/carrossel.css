@@ -1,0 +1,261 @@
+/* =====================================================================
+   Carrosséis da Home (músicas, artistas e "tocados recentemente")
+   Um único CSS para todos. O que muda de um carrossel para outro são
+   só as classes modificadoras:
+     carrossel--c3 .. --c6   quantos cards aparecem de uma vez
+     carrossel--pequeno      cards menores
+     carrossel--album        cards com capa quadrada (botão centralizado na capa)
+     carrossel--horizontal   cards de "recentes" (capinha + texto ao lado)
+     carrossel--artistas     foto redonda + nome
+   ===================================================================== */
+
+.carrossel {
+  --gap: 28px;
+  --colunas-base: 4;
+  --colunas: var(--colunas-base);
+  /* largura de cada card = (largura do carrossel - espaços entre cards) / colunas */
+  --largura-card: calc((100cqw - (var(--colunas) - 1) * var(--gap)) / var(--colunas));
+  container-type: inline-size;   /* permite usar "cqw" = 1% da largura do carrossel */
+  position: relative;
+}
+
+.carrossel[hidden] { display: none; }
+
+.carrossel--c3 { --colunas-base: 3; }
+.carrossel--c4 { --colunas-base: 4; }
+.carrossel--c5 { --colunas-base: 5; }
+.carrossel--c6 { --colunas-base: 6; }
+
+.carrossel--pequeno    { --gap: 22px; }
+.carrossel--horizontal { --gap: 22px; }
+.carrossel--artistas   { --gap: 28px; }
+
+/* ---------- Trilha (a faixa que rola) ---------- */
+.carrossel-trilha {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 8px 0 14px;
+  scrollbar-width: none;
+}
+
+.carrossel-trilha::-webkit-scrollbar { display: none; }
+
+.carrossel-trilha > * {
+  flex: 0 0 var(--largura-card);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* ---------- Botões < > ---------- */
+.carrossel-botao {
+  position: absolute;
+  top: var(--centro-botao, 50%);          /* centro da capa (veja --album abaixo) */
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #18181f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.carrossel-botao:hover { background-color: var(--roxo-principal); }
+.carrossel-botao.anterior { left: -16px; }
+.carrossel-botao.proximo  { right: -16px; }
+.carrossel-botao:disabled { opacity: 0; pointer-events: none; }
+
+/* Metade da altura da capa quadrada + o padding-top da trilha (8px) */
+.carrossel--album { --centro-botao: calc(var(--largura-card) / 2 + 8px); }
+
+/* ---------- Cards de música ---------- */
+.carrossel--album .cartao-album { display: block; }
+.carrossel--album .capa-album { position: relative; margin-bottom: 10px; }
+.carrossel--album .cartao-album img { width: 100%; height: 100%; }
+
+.carrossel--album .cartao-album h4,
+.carrossel--album .cartao-album p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carrossel--pequeno .capa-album { border-radius: 10px; }
+.carrossel--pequeno .cartao-album h4 { font-size: 0.82rem; }
+.carrossel--pequeno .cartao-album p  { font-size: 0.72rem; }
+
+/* ---------- Botão de play: só aparece com o mouse em cima ---------- */
+.botao-play-card {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--roxo-principal);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s;
+}
+
+.cartao-album:hover .botao-play-card,
+.botao-play-card:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.botao-play-card:hover { background-color: var(--roxo-hover); }
+.botao-play-card:active { transform: scale(0.94); }
+
+.carrossel--pequeno .botao-play-card { width: 34px; height: 34px; right: 8px; bottom: 8px; }
+
+/* Celular/tablet não têm "hover": o botão fica sempre visível */
+@media (hover: none) {
+  .botao-play-card { opacity: 1; transform: none; }
+}
+
+/* ---------- "Tocados recentemente" ---------- */
+.carrossel--horizontal .cartao-horizontal { min-width: 0; padding: 12px 14px; }
+.carrossel--horizontal .info-horizontal { min-width: 0; }
+
+.carrossel--horizontal .info-horizontal h4,
+.carrossel--horizontal .info-horizontal p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cartao-novo { animation: cartao-entra 0.45s ease both; }
+
+@keyframes cartao-entra {
+  from { opacity: 0; transform: translateX(-18px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.estado-vazio {
+  padding: 18px 20px;
+  border: 1px dashed var(--borda-sutil);
+  border-radius: 12px;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.estado-vazio[hidden] { display: none; }
+
+/* ---------- Artistas ---------- */
+.carrossel--artistas .item-artista {
+  gap: 14px;
+  justify-content: center;   /* foto + nome ficam centralizados no espaço de cada artista */
+  padding: 6px 0;
+}
+.carrossel--artistas .foto-artista { width: 76px; height: 76px; flex-shrink: 0; }
+.carrossel--artistas .info-artista { min-width: 0; max-width: 60%; }
+
+.carrossel--artistas .info-artista h4,
+.carrossel--artistas .info-artista p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Títulos de seção ---------- */
+.subtitulo-secao {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+/* ---------- Aviso (toast) ao dar play ---------- */
+.toast-musichub {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  padding: 11px 20px;
+  border-radius: 999px;
+  background-color: #1b1b22;
+  border: 1px solid rgba(124, 58, 237, 0.55);
+  color: #fff;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-musichub.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Responsivo: menos cards por vez em telas menores ---------- */
+@media (max-width: 1100px) {
+  .carrossel { --colunas: min(var(--colunas-base), 4); }
+  .carrossel--c3 { --colunas: 3; }
+}
+
+@media (max-width: 900px) {
+  .carrossel { --colunas: min(var(--colunas-base), 3); }
+  .carrossel--c3 { --colunas: 2; }
+  .carrossel--horizontal { --colunas: 2; }
+}
+
+@media (max-width: 600px) {
+  .carrossel { --colunas: min(var(--colunas-base), 2); }
+  .carrossel--artistas { --colunas: 1.4; }
+  .carrossel--horizontal { --colunas: 1.4; }
+  .carrossel-botao { width: 34px; height: 34px; }
+  .carrossel-botao.anterior { left: -8px; }
+  .carrossel-botao.proximo  { right: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-trilha { scroll-behavior: auto; }
+  .cartao-novo { animation: none; }
+  .botao-play-card, .toast-musichub { transition: none; }
+}
+
+/* ---------- Cards em "caixinha" (Home do visitante) ---------- */
+.carrossel--cartao .cartao-album {
+  padding: 10px 10px 14px;
+  background-color: var(--fundo-cartao);
+  border: 1px solid var(--borda-sutil);
+  border-radius: 16px;
+  transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.carrossel--cartao .cartao-album:hover {
+  background-color: var(--fundo-cartao-hover);
+  border-color: rgba(124, 58, 237, 0.45);
+  transform: translateY(-3px);
+}
+
+.carrossel--cartao .cartao-album h4,
+.carrossel--cartao .cartao-album p { padding: 0 4px; }
+
+/* ---------- Avatar do topo (foto vinda do banco ou iniciais) ---------- */
+.avatar-usuario .avatar-iniciais {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
