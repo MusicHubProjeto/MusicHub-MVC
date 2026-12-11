@@ -577,7 +577,7 @@ a.botao-editar-perfil { display: inline-block; text-align: center; }
   background: radial-gradient(circle at 30% 25%, #7c3aed, #2a1156 70%);
 }
 
-.capa-playlist--padrao span { font-size: 3rem; font-weight: 800; color: rgba(255, 255, 255, 0.85); }
+.capa-playlist--padrao svg { width: 56px; height: 56px; color: rgba(255, 255, 255, 0.85); }
 
 a.cartao-playlist { display: block; }
 
@@ -741,3 +741,17 @@ a.cartao-playlist { display: block; }
   .grade-dois-campos .grupo-campo { margin-bottom: 18px; }
   .acoes-edicao { flex-direction: column-reverse; }
 }
+
+/* Cartões de estatística clicáveis (levam para a Biblioteca) */
+a.cartao-estatistica--link { display: block; transition: background-color 0.2s, transform 0.2s; }
+a.cartao-estatistica--link:hover { background-color: var(--fundo-cartao-hover); transform: translateY(-2px); }
+
+/* Botão Sair do topo */
+.form-sair { margin: 0; }
+.botao-sair {
+  font-size: 0.78rem; font-weight: 600; color: var(--texto-secundario);
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--borda-sutil);
+  transition: color 0.2s, background-color 0.2s;
+}
+.botao-sair:hover { color: var(--texto-principal); background-color: var(--fundo-botao-secundario); }
+@media (max-width: 650px) { .form-sair { display: none; } }

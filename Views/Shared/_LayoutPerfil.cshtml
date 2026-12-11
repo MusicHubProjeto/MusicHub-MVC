@@ -38,7 +38,8 @@
         <a asp-controller="Perfil" asp-action="Index" class="perfil-topo">
           @if (!string.IsNullOrWhiteSpace(foto))
           {
-            <img src="@Url.Content(foto)" class="avatar-topo" alt="@nome">
+            <img src="@Url.Content(foto)" class="avatar-topo" alt="@nome" data-iniciais="@iniciais"
+                 onerror="var d=document.createElement('span');d.className='avatar-topo avatar-topo--iniciais';d.textContent=this.dataset.iniciais;this.replaceWith(d)">
           }
           else
           {
@@ -49,6 +50,10 @@
             <span>Meu perfil</span>
           </div>
         </a>
+
+        <form asp-controller="LoginCadastro" asp-action="Logout" method="post" class="form-sair">
+          <button type="submit" class="botao-sair">Sair</button>
+        </form>
       </div>
     </div>
   </header>

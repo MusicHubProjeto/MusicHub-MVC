@@ -39,7 +39,8 @@
         <label for="foto" id="campo-foto" class="campo-foto" title="Clique para escolher uma foto">
           @if (!string.IsNullOrWhiteSpace(Model.CaminhoFoto))
           {
-            <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto atual" class="foto-atual" id="foto-atual">
+            <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto atual" class="foto-atual" id="foto-atual" data-iniciais="@Model.Iniciais"
+                 onerror="var d=document.createElement('span');d.className='campo-foto-iniciais';d.id='foto-iniciais';d.textContent=this.dataset.iniciais;this.replaceWith(d)">
           }
           else
           {

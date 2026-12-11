@@ -27,7 +27,8 @@
     <div class="dados-perfil">
       @if (!string.IsNullOrWhiteSpace(Model.CaminhoFoto))
       {
-        <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto de @Model.Nome" class="foto-perfil">
+        <img src="@Url.Content(Model.CaminhoFoto)" alt="Foto de @Model.Nome" class="foto-perfil" data-iniciais="@Model.Iniciais"
+             onerror="var d=document.createElement('div');d.className='foto-perfil foto-perfil--iniciais';d.textContent=this.dataset.iniciais;this.replaceWith(d)">
       }
       else
       {
@@ -47,18 +48,17 @@
 
   <!-- Estatísticas (contadas no banco) -->
   <section class="grade-estatisticas grade-estatisticas--dois">
-    <div class="cartao-estatistica">
+    <a asp-controller="Biblioteca" asp-action="Index" class="cartao-estatistica cartao-estatistica--link">
       <strong>@Model.QtdPlaylists</strong>
       <h3>@(Model.QtdPlaylists == 1 ? "Playlist criada" : "Playlists criadas")</h3>
       <p>Suas coleções pessoais</p>
-    </div>
+    </a>
 
-    <div class="cartao-estatistica">
+    <a asp-controller="Biblioteca" asp-action="Favoritas" class="cartao-estatistica cartao-estatistica--link">
       <strong>@Model.QtdFavoritas</strong>
       <h3>@(Model.QtdFavoritas == 1 ? "Música favoritada" : "Músicas favoritadas")</h3>
       <p>As faixas que você mais gosta</p>
-    </div>
-
+    </a>
   </section>
 
   <!-- Suas playlists -->
@@ -81,9 +81,11 @@
         @foreach (var playlist in Model.Playlists)
         {
           <a asp-controller="Biblioteca" asp-action="Playlist" asp-route-id="@playlist.IdPlaylist" class="cartao-playlist">
-            @* O banco ainda não guarda capa de playlist: mostra um quadro com a inicial do nome *@
+            @* O banco não guarda capa de playlist: usa o mesmo ícone da tela de playlists (Biblioteca) *@
             <div class="capa-playlist capa-playlist--padrao">
-              <span>@playlist.Nome.Substring(0, 1).ToUpper()</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+              </svg>
             </div>
             <h4>@playlist.Nome</h4>
             <p>@playlist.QtdMusicas @(playlist.QtdMusicas == 1 ? "faixa" : "faixas") &bull; Criada por você</p>

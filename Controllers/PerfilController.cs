@@ -48,7 +48,7 @@ public class PerfilController : Controller
                 Nome = u.Nome,
                 Email = u.Email,
                 Tipo = u.Tipo,
-                CaminhoFoto = u.CaminhoFoto,
+                CaminhoFoto = UrlFoto(u.CaminhoFoto),
                 QtdPlaylists = u.Playlist.Count,        // tabela Playlist
                 QtdFavoritas = u.IdMusica.Count         // tabela FavoritarMusica
             })
@@ -90,7 +90,7 @@ public class PerfilController : Controller
         {
             Nome = usuario.Nome,
             Email = usuario.Email,
-            CaminhoFoto = usuario.CaminhoFoto
+            CaminhoFoto = UrlFoto(usuario.CaminhoFoto)
         });
     }
 
@@ -104,7 +104,7 @@ public class PerfilController : Controller
         if (usuario == null) return await Deslogar();
 
         // A foto atual sempre vem do banco (o formulário não é fonte confiável)
-        model.CaminhoFoto = usuario.CaminhoFoto;
+        model.CaminhoFoto = UrlFoto(usuario.CaminhoFoto);
         model.Nome = (model.Nome ?? "").Trim();
         model.Email = (model.Email ?? "").Trim();
 
@@ -187,6 +187,15 @@ public class PerfilController : Controller
     // ------------------------------------------------------------------
     // Apoio
     // ------------------------------------------------------------------
+
+    /// <summary>Deixa o caminho da foto sempre começando com "/" (o banco pode ter "fotos/x.jpg" sem a barra).</summary>
+    private static string? UrlFoto(string? caminho)
+    {
+        if (string.IsNullOrWhiteSpace(caminho)) return null;
+        caminho = caminho.Trim();
+        if (caminho.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return caminho;
+        return "/" + caminho.TrimStart('~', '/');
+    }
 
     private async Task<Usuario?> BuscarUsuarioLogado(bool rastrear)
     {
