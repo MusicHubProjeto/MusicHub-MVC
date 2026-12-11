@@ -1,9 +1,79 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@{
+    // Home do usuário LOGADO. (O visitante vê Visitante.cshtml; quem decide é o HomeController.)
+    Layout = "_LayoutHome";
+    ViewData["Title"] = "Início";
+
+    // O layout usa estes dois para desenhar o avatar do topo (nome e foto vêm do banco)
+    ViewData["NomeCompleto"] = Model.NomeCompleto;
+    ViewData["Foto"] = Model.CaminhoFoto;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    <a asp-controller="Account" asp-action="Index">Login</a>
+<nav class="abas-navegacao" aria-label="Navegação principal">
+  <a asp-controller="Home" asp-action="Index" class="aba-item ativo">Início</a>
+  <a href="#lancamentos" class="aba-item">Explorar</a>
+  <a asp-controller="Playlists" asp-action="Index" class="aba-item">Playlists</a>
+  <a asp-controller="Favoritas" asp-action="Index" class="aba-item">Favoritas</a>
+</nav>
+
+<section class="banner-destaque">
+  <div class="texto-banner">
+    <span class="selo-banner">FEITO PARA O SEU MOMENTO</span>
+    <h1>Encontre sua<br><span class="realce">nova frequência.</span></h1>
+    <p>Dê play em descobertas que combinam com você.</p>
+  </div>
+
+  <div class="acao-banner">
+    @if (Model.Destaque != null)
+    {
+      <button type="button" class="botao-ouvir" data-play
+              data-id="@Model.Destaque.Id" data-titulo="@Model.Destaque.Titulo"
+              data-artista="@Model.Destaque.Artista" data-capa="@Model.Destaque.Capa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        <span>Ouvir agora</span>
+      </button>
+    }
+  </div>
+
+  <div class="imagem-banner">
+    <img src="~/img/cantor5.png" alt="Descobertas musicais">
+  </div>
+</section>
+
+<section class="secao-dashboard">
+  <h2 class="saudacao">@Model.Saudacao, @Model.PrimeiroNome</h2>
+
+  <div class="cabecalho-bloco">
+    <h3>Tocados recentemente</h3>
+  </div>
+
+  @* Começa vazio. O recentes.js preenche quando a pessoa clica no play de uma música. *@
+  <p class="estado-vazio" id="recentes-vazio">Nada por aqui ainda. Dê play em uma música e ela aparece nesta lista.</p>
+
+  <div class="carrossel carrossel--horizontal carrossel--c3" id="carrossel-recentes" hidden>
+    <button type="button" class="carrossel-botao anterior" aria-label="Anteriores">&#10094;</button>
+    <div class="carrossel-trilha" id="trilha-recentes"></div>
+    <button type="button" class="carrossel-botao proximo" aria-label="Próximos">&#10095;</button>
+  </div>
+</section>
+
+@* Primeiro carrossel de músicas *@
+<div id="lancamentos">
+  <partial name="_CarrosselMusicas" model="Model.Carrosseis[0]" />
 </div>
+
+<section class="secao-dashboard">
+  <div class="cabecalho-bloco">
+    <h2 class="titulo-secao">Artistas recomendados</h2>
+  </div>
+  <partial name="_CarrosselArtistas" model="Model.Artistas" />
+</section>
+
+@* Demais carrosséis (cards menores) *@
+@foreach (var carrossel in Model.Carrosseis.Skip(1))
+{
+  <partial name="_CarrosselMusicas" model="carrossel" />
+}
+
+
+

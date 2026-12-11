@@ -1,0 +1,77 @@
+@inject IWebHostEnvironment Env
+@{
+    // Rotas do login/cadastro (o HomeController as coloca no ViewData)
+    var urlLogin = ViewData["UrlLogin"]?.ToString() ?? "/LoginCadastro/Index";
+    var urlCadastro = ViewData["UrlCadastro"]?.ToString() ?? urlLogin;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub - @ViewData["Title"]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="~/css/homeComLogin.css">
+  <link rel="stylesheet" href="~/css/carrossel.css">
+  <link rel="stylesheet" href="~/css/homeVisitante.css">
+  <link rel="shortcut icon" href="~/img/Logo1.svg">
+</head>
+
+<body class="pagina-visitante sem-player">
+
+  <header class="barra-navegacao">
+    <div class="conteiner conteudo-navegacao">
+      <a asp-controller="Home" asp-action="Index" class="marca">
+        <img src="~/img/Logo1.svg" alt="" class="icone-marca">
+        <span>MusicHub</span>
+      </a>
+
+      <nav class="links-navegacao">
+        <a asp-controller="Home" asp-action="Index" class="ativo">Explorar</a>
+        <a href="#sobre">Sobre nós</a>
+      </nav>
+
+      <div class="acoes-navegacao">
+        <a href="@(urlLogin)" class="botao-entrar">Entrar</a>
+        <a href="@(urlCadastro)" class="botao-principal">Cadastrar-se</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    @RenderBody()
+  </main>
+
+  <footer class="rodape">
+    <div class="conteiner conteudo-rodape">
+      <div class="marca-rodape">
+        <a asp-controller="Home" asp-action="Index" class="marca">
+          <img src="~/img/Logo1.svg" alt="" class="icone-marca">
+          <span>MusicHub</span>
+        </a>
+        <p class="slogan">A vida acontece no play.</p>
+      </div>
+
+      <div class="direita-rodape">
+        <nav class="links-rodape">
+          <a href="#sobre">Sobre nós</a>
+          <a href="#privacidade">Privacidade</a>
+          <a href="#termos">Termos</a>
+          <a href="#ajuda">Ajuda</a>
+        </nav>
+        <p class="direitos-autorais">&copy; 2026 MusicHub. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="~/js/carrossel.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

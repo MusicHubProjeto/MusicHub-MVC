@@ -1,0 +1,230 @@
+@model MusicHubMVC.ViewModels.LoginCadastroViewModels;
+@{
+    Layout = null;
+}
+@{
+  var painel = ViewBag.Painel as string ?? "login";
+}
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub — Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/loginCadastro.css">
+   <link rel="shortcut icon" href="~/img/Logo1.svg">
+
+</head>
+<body>
+
+  <div class="tela-autenticacao">
+    <!-- Painel Esquerdo (fica parado, é igual no login e no cadastro) -->
+    <aside class="painel-esquerdo">
+      <div class="envoltorio-imagem-painel">
+        <img
+          src="~/img/fotoMoca.avif"
+          alt="Mulher ouvindo música com fones de ouvido"
+          class="imagem-painel"
+        >
+      </div>
+
+      <div class="topo-painel">
+        <a href="index.html" class="marca">
+          <img src="~/img/Logo1.svg" alt="Logo MusicHub" class="icone-marca">
+          <span>MusicHub</span>
+        </a>
+
+        <div class="chamada-painel">
+          <h1>A vida acontece<br>no play.</h1>
+          <p>Sua próxima música favorita<br>está esperando por você.</p>
+        </div>
+      </div>
+
+      <div class="rodape-painel">
+        <span>UM UNIVERSO DE MÚSICA. TODO SEU.</span>
+      </div>
+    </aside>
+
+    <!-- Painel Direito: o palco desliza entre login e cadastro -->
+    <main class="painel-direito">
+      <div class="palco" id="palco" data-painel="@painel">
+
+        <!-- LOGIN -->
+        <section class="painel painel-login" id="login" aria-label="Entrar">
+          <div class="caixa-formulario">
+            <span class="selo-boas-vindas">BEM-VINDO DE VOLTA</span>
+            <h2>Entre no seu ritmo.</h2>
+            <p class="subtitulo-formulario">Bom ter você por aqui de novo.</p>
+            @if (TempData["Mensagem"] is string mensagem)
+            {
+              <p class="dica-campo">@mensagem</p>
+            }
+
+            <form asp-controller="Account" asp-action="Logar" method="post" class="formulario-login">
+              <div asp-validation-summary="ModelOnly" class="dica-campo"></div>
+              <div class="grupo-campo">
+                <label for="login-usuario">E-mail ou nome de usuário</label>
+                <input
+                
+                  type="text"
+                  id="login-usuario"
+                  
+                  asp-for="Login.Email"
+                  placeholder="voce@exemplo.com"
+                  required
+                >
+              <span asp-validation-for="Login.Email" class="dica-campo"></span>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="login-senha">Senha</label>
+                <div class="campo-senha">
+                  <input
+                    type="password"
+                    id="login-senha"
+                   
+                    asp-for="Login.Senha"
+                    placeholder="Digite sua senha"
+                    required
+                  >
+                  <button type="button" class="botao-mostrar-senha" aria-label="Mostrar ou ocultar senha">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <span asp-validation-for="Login.Senha" class="dica-campo"></span>
+              </div>
+
+              <div class="opcoes-login">
+                <label class="caixa-selecao">
+                  <input type="checkbox" name="lembrar" checked>
+                  <span class="marcador-checkbox"></span>
+                  <span>Manter conectado</span>
+                </label>
+
+                <a href="#" class="link-roxo">Esqueci minha senha</a>
+              </div>
+
+              <button type="submit" class="botao-entrar">Entrar</button>
+            </form>
+
+            <div class="divisor-cadastro">
+              <span>Ainda não tem uma conta?</span>
+              <!-- data-alvo faz o palco deslizar para o cadastro -->
+              <a href="#cadastro" class="link-roxo" data-alvo="cadastro">Cadastre-se</a>
+            </div>
+
+            <a asp-controller="Home" asp-action="Index" class="link-voltar">
+              <span>&larr;</span> Voltar para o início
+            </a>
+          </div>
+        </section>
+
+        <!-- CADASTRO -->
+<section class="painel painel-cadastro" id="cadastro" aria-label="Criar conta">
+  <div class="caixa-formulario">
+    <span class="selo-boas-vindas">SEU PRIMEIRO PLAY</span>
+    <h2>Crie sua conta.</h2>
+    <p class="subtitulo-formulario">É grátis. É fácil. É o seu MusicHub.</p>
+
+    <form asp-controller="Account" asp-action="Cadastro" method="post" class="formulario-cadastro">
+      <div asp-validation-summary="ModelOnly" class="dica-campo"></div>
+
+      <div class="grupo-campo">
+        <label for="cadastro-nome">Nome completo</label>
+        <input
+          type="text"
+          id="cadastro-nome"
+          asp-for="Cadastro.Nome"
+          placeholder="Como podemos chamar você?"
+          required
+        />
+        <span asp-validation-for="Cadastro.Nome" class="dica-campo"></span>
+      </div>
+
+      <div class="grupo-campo">
+        <label for="cadastro-email">E-mail</label>
+        <input
+          type="email"
+          id="cadastro-email"
+          asp-for="Cadastro.Email"
+          placeholder="voce@exemplo.com"
+          required
+        >
+        <span asp-validation-for="Cadastro.Email" class="dica-campo"></span>
+      </div>
+
+      <div class="grupo-campo">
+        <label for="cadastro-senha">Senha</label>
+        <div class="campo-senha">
+          <input
+            type="password"
+            id="cadastro-senha"
+            asp-for="Cadastro.Senha"
+            placeholder="Crie uma senha"
+            required
+          >
+          <button type="button" class="botao-mostrar-senha" aria-label="Mostrar ou ocultar senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <span asp-validation-for="Cadastro.Senha" class="dica-campo"></span>
+      </div>
+
+      <div class="grupo-campo">
+        <label for="cadastro-confirmar-senha">Confirme sua senha</label>
+        <div class="campo-senha">
+          <input
+            type="password"
+            id="cadastro-confirmar-senha"
+            asp-for="Cadastro.ConfirmarSenha"
+            placeholder="Digite a senha novamente"
+            required
+          >
+          <button type="button" class="botao-mostrar-senha" aria-label="Mostrar ou ocultar confirmação de senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <span asp-validation-for="Cadastro.ConfirmarSenha" class="dica-campo"></span>
+      </div>
+
+      <div class="opcoes-cadastro">
+        <label class="caixa-selecao">
+          <input type="checkbox" name="termos" required>
+          <span class="marcador-checkbox"></span>
+          <span>Li e aceito os <a href="#" class="link-termo">Termos de Uso</a> e a <a href="#" class="link-termo">Política de Privacidade</a>.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="botao-criar-conta">Criar minha conta</button>
+    </form>
+
+    <div class="divisor-login">
+      <span>Já faz parte do MusicHub?</span>
+      <!-- data-alvo faz o palco deslizar de volta para o login -->
+      <a href="#login" class="link-roxo" data-alvo="login">Entrar</a>
+    </div>
+  </div>
+</section>
+
+      </div>
+    </main>
+  </div>
+
+
+  <script src="~/js/loginCadastro.js"></script>
+</body>
+</html>
