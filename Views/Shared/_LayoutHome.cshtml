@@ -81,19 +81,6 @@
         </div>
       </a>
 
-      <ul class="lista-playlists-lateral">
-        @foreach (var playlist in new[] { "No meu repeat", "Viagem sem pressa", "Para criar", "Descobertas da semana" })
-        {
-          <li>
-            <a asp-controller="Playlists" asp-action="Index" class="item-curtidas">
-              <div class="icone-curtidas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></div>
-              <div class="info-curtidas">
-                <strong>@playlist</strong>
-              </div>
-            </a>
-          </li>
-        }
-      </ul>
     </div>
   </aside>
 
@@ -104,14 +91,21 @@
       <svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0 160 C240 80 480 80 720 160 S1200 240 1440 160 S1920 80 2160 160 S2640 240 2880 160 V320 H0 Z" fill="currentColor" /></svg>
     </div>
 
-    <header class="barra-superior">
-      <label class="campo-busca" for="campo-busca">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" />
-        </svg>
-        <input id="campo-busca" type="text" placeholder="O que você quer ouvir hoje?" autocomplete="off">
-      </label>
+        <header class="barra-superior">
+      <div class="busca-wrapper">
+        <label class="campo-busca" for="campo-busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="campo-busca" type="text" placeholder="O que você quer ouvir hoje?" autocomplete="off">
+        </label>
+
+        <ul class="lista-busca" id="lista-busca" hidden></ul>
+      </div>
+
+      <div class="perfil-usuario">
+        <!-- ...o resto do perfil continua igual... -->
 
       <div class="perfil-usuario">
         <a asp-controller="Perfil" asp-action="Index" class="avatar-usuario" title="@nome">
@@ -129,15 +123,35 @@
       </div>
     </header>
 
-    @RenderBody()
+       @RenderBody()
 
   </main>
 
+  <footer class="rodape">
+    <div class="conteiner conteudo-rodape">
+      <div class="marca-rodape">
+        <a asp-controller="Home" asp-action="Index" class="marca">
+          <img src="~/img/Logo1.svg" alt="" class="icone-marca">
+          <span>MusicHub</span>
+        </a>
+        <p class="slogan">A vida acontece no play.</p>
+      </div>
 
-  <script src="~/js/sidebar.js"></script>
-  <script src="~/js/carrossel.js"></script>
+      <div class="direita-rodape">
+        <nav class="links-rodape">
+          <a href="#sobre">Sobre nós</a>
+          <a href="#privacidade">Privacidade</a>
+          <a href="#termos">Termos</a>
+          <a href="#ajuda">Ajuda</a>
+        </nav>
+        <p class="direitos-autorais">&copy; 2026 MusicHub. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+ <script src="~/js/carrossel.js"></script>
+  <script src="~/js/home.js"></script>
   @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 
 </html>
