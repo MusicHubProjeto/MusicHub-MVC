@@ -27,7 +27,7 @@ body {
   color: var(--texto-principal);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(var(--altura-player) + 56px);
+  padding-bottom: 0;
 }
 
 a {
@@ -603,7 +603,7 @@ img {
 }
 
 .capa-playlist-favoritas {
-  background: linear-gradient(135deg, #8b5cf6, #c026d3);
+  background: linear-gradient(135deg, #43188c, #7c3aed);
   color: #ffffff;
 }
 
@@ -654,4 +654,19 @@ img {
   text-align: center;
   font-size: 0.86rem;
   color: var(--texto-sutil);
+}
+
+.form-busca-playlists {
+  flex: 1;
+  max-width: 760px;
+}
+
+.barra-ferramentas .campo-busca {
+  max-width: 60%;
+  height: 40px;
+  padding: 0 20px;
+}
+
+.barra-ferramentas .campo-busca input {
+  font-size: 0.95rem;
 }

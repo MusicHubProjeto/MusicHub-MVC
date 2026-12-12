@@ -8,7 +8,7 @@ using MusicHubMVC.ViewModels;
 
 namespace MusicHubMVC.Controllers;
 
-
+[Authorize]
 public class BibliotecaController : Controller
 {
     private readonly AppDbContext _context;
@@ -119,6 +119,73 @@ public class BibliotecaController : Controller
             daLista, playlist.IdPlaylist, playlist.NomePlaylist, false, busca, ordem);
 
         return View(model);
+    }
+
+    // ---------------------------------------------------------------
+    // GET: busca ao vivo (dropdown) para adicionar músicas na playlist.
+    // idPlaylist = 0 significa a página de Favoritas.
+    // ---------------------------------------------------------------
+    [HttpGet]
+    public async Task<IActionResult> BuscarMusicas(int idPlaylist, string? termo)
+    {
+        termo = termo?.Trim();
+
+        if (string.IsNullOrEmpty(termo) || termo.Length < 2)
+            return Json(new List<object>());
+
+        int idUsuario = ObterIdUsuario();
+        List<int> idsNaLista;
+
+        if (idPlaylist == 0) // página de Favoritas
+        {
+            idsNaLista = await _context.Usuario
+                .Where(u => u.IdUsuario == idUsuario)
+                .SelectMany(u => u.IdMusica)
+                .Select(m => m.IdMusica)
+                .ToListAsync();
+        }
+        else
+        {
+            bool dono = await _context.Playlist
+                .AnyAsync(p => p.IdPlaylist == idPlaylist && p.IdUsuario == idUsuario);
+
+            if (!dono)
+                return NotFound();
+
+            idsNaLista = await _context.Playlist
+                .Where(p => p.IdPlaylist == idPlaylist)
+                .SelectMany(p => p.IdMusica)
+                .Select(m => m.IdMusica)
+                .ToListAsync();
+        }
+
+        var resultados = await _context.Musica
+            .AsNoTracking()
+            .Where(m => !m.InativarMusica &&
+                (m.Titulo.Contains(termo) ||
+                 (m.ArtistaMusica != null &&
+                  m.ArtistaMusica.IdArtistaNavigation.NomeArtista.Contains(termo))))
+            .OrderBy(m => m.Titulo)
+            .Take(8)
+            .Select(m => new
+            {
+                id = m.IdMusica,
+                titulo = m.Titulo,
+                artista = m.ArtistaMusica != null
+                    ? m.ArtistaMusica.IdArtistaNavigation.NomeArtista
+                    : "Artista não informado",
+                capa = m.CaminhoArquivo
+            })
+            .ToListAsync();
+
+        return Json(resultados.Select(m => new
+        {
+            m.id,
+            m.titulo,
+            m.artista,
+            capa = ResolverCapa(m.capa),
+            jaAdicionada = idsNaLista.Contains(m.id)
+        }));
     }
 
     // ---------------------------------------------------------------
@@ -361,6 +428,35 @@ public class BibliotecaController : Controller
     }
 
     // ---------------------------------------------------------------
+    // Descobre a capa da música: se o caminho já é uma imagem usa ele;
+    // se é um áudio (/audio/abc.mp3) procura /img/capas/abc.png|jpg|jpeg
+    // ---------------------------------------------------------------
+    private string? ResolverCapa(string? caminho)
+    {
+        if (string.IsNullOrWhiteSpace(caminho))
+            return null;
+
+        caminho = caminho.Trim();
+        string extensao = Path.GetExtension(caminho).ToLowerInvariant();
+
+        if (extensao is ".png" or ".jpg" or ".jpeg" or ".webp" or ".svg")
+            return caminho;
+
+        string nomeBase = Path.GetFileNameWithoutExtension(caminho);
+
+        foreach (var ext in new[] { ".png", ".jpg", ".jpeg" })
+        {
+            string arquivo = Path.Combine(
+                Directory.GetCurrentDirectory(), "wwwroot", "img", "capas", nomeBase + ext);
+
+            if (System.IO.File.Exists(arquivo))
+                return "/img/capas/" + nomeBase + ext;
+        }
+
+        return null;
+    }
+
+    // ---------------------------------------------------------------
     // Monta o ViewModel da página de lista (usado por Favoritas e Playlist)
     // ---------------------------------------------------------------
     private async Task<PlaylistViewModel> MontarViewModelAsync(
@@ -383,9 +479,13 @@ public class BibliotecaController : Controller
                 Titulo = m.Titulo,
                 Artista = m.ArtistaMusica != null
                     ? m.ArtistaMusica.IdArtistaNavigation.NomeArtista
-                    : "Artista desconhecido"
+                    : "Artista desconhecido",
+                Capa = m.CaminhoArquivo
             })
             .ToListAsync();
+
+        foreach (var m in musicas)
+            m.Capa = ResolverCapa(m.Capa);
 
         // Resultado da busca para adicionar: só músicas ativas que ainda não estão na lista
         var resultados = new List<MusicaLinhaViewModel>();
@@ -410,9 +510,13 @@ public class BibliotecaController : Controller
                     Titulo = m.Titulo,
                     Artista = m.ArtistaMusica != null
                         ? m.ArtistaMusica.IdArtistaNavigation.NomeArtista
-                        : "Artista desconhecido"
+                        : "Artista desconhecido",
+                    Capa = m.CaminhoArquivo
                 })
                 .ToListAsync();
+
+            foreach (var m in resultados)
+                m.Capa = ResolverCapa(m.Capa);
         }
 
         return new PlaylistViewModel

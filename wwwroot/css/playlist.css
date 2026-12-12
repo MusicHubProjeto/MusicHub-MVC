@@ -27,7 +27,7 @@ body {
   color: var(--texto-principal);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(var(--altura-player) + 56px);
+  padding-bottom: 0;
 }
 
 a {
@@ -749,11 +749,18 @@ img {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .miniatura-musica svg {
   width: 18px;
   height: 18px;
+}
+
+.miniatura-musica img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .botao-adicionar {
@@ -782,4 +789,34 @@ img {
   text-align: center;
   font-size: 0.86rem;
   color: var(--texto-sutil);
+}
+
+/* ===== Busca ao vivo (dropdown) ===== */
+.barra-acoes-lista .busca-wrapper {
+  flex: 1;
+  max-width: 760px;
+}
+
+.barra-acoes-lista .campo-busca {
+  max-width: 100%;
+  height: 52px;
+  padding: 0 20px;
+}
+
+.item-busca .texto-busca {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-busca .acao-busca {
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--roxo-texto);
+  flex-shrink: 0;
+}
+
+.item-busca:disabled {
+  opacity: 0.55;
+  cursor: default;
 }

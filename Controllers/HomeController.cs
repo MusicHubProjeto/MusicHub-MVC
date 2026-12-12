@@ -1,4 +1,3 @@
-
 using System.Diagnostics;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
@@ -39,6 +38,11 @@ public class HomeController : Controller
         return View("Visitante", await MontarHomeVisitante());
     }
 
+    public IActionResult SobreNos()
+    {
+        return View();
+    }
+
     // ============================================================
     // BUSCAR MÚSICAS NO BANCO
     // ============================================================
@@ -69,52 +73,50 @@ public class HomeController : Controller
     // BUSCAR ARTISTAS NO BANCO
     // ============================================================
 
-
-private async Task<List<CardArtista>> BuscarArtistas()
-{
-    var artistas = await _context.Artistas
-        .AsNoTracking()
-        .Where(a => !a.InativarArtista)
-        .Select(a => new
-        {
-            a.IdArtista,
-            a.NomeArtista,
-
-            Genero = a.ArtistaMusica
-                .SelectMany(am => am.IdMusicaNavigation.IdGenero)
-                .Select(g => g.NomeGenero)
-                .FirstOrDefault() ?? "Gênero não informado"
-        })
-        .ToListAsync();
-
-    var imagens = new Dictionary<string, string>(
-        StringComparer.OrdinalIgnoreCase)
+    private async Task<List<CardArtista>> BuscarArtistas()
     {
-        ["Luan Santana"] = "/img/artista-Luan.png",
-        ["Michael Jackson"] = "/img/artista-Michael.png",
-        ["SZA"] = "/img/artista-Sza.png",
-        ["Rihanna"] = "/img/artista-Rihanna.png",
-        ["Matheus & Kauan"] = "/img/artistas-MatheusKauan.png",
-        ["MC Lan"] = "/img/artista-Lan.png",
-        ["Justin Bieber"] = "/img/artista-Justin.png"
-    };
+        var artistas = await _context.Artistas
+            .AsNoTracking()
+            .Where(a => !a.InativarArtista)
+            .Select(a => new
+            {
+                a.IdArtista,
+                a.NomeArtista,
 
-    return artistas
-        .Where(a => imagens.ContainsKey(a.NomeArtista))
-        .Select(a => new CardArtista
+                Genero = a.ArtistaMusica
+                    .SelectMany(am => am.IdMusicaNavigation.IdGenero)
+                    .Select(g => g.NomeGenero)
+                    .FirstOrDefault() ?? "Gênero não informado"
+            })
+            .ToListAsync();
+
+        var imagens = new Dictionary<string, string>(
+            StringComparer.OrdinalIgnoreCase)
         {
-            Id = a.IdArtista,
-            Nome = a.NomeArtista,
-            Genero = string.IsNullOrWhiteSpace(a.Genero)
-            ? a.NomeArtista == "Justin Bieber"
-            ? "Pop"
-            : "Gênero não informado"
-            : a.Genero,
-            Foto = imagens[a.NomeArtista]
-        })
-        .ToList();
-}
-    
+            ["Luan Santana"] = "/img/artista-Luan.png",
+            ["Michael Jackson"] = "/img/artista-Michael.png",
+            ["SZA"] = "/img/artista-Sza.png",
+            ["Rihanna"] = "/img/artista-Rihanna.png",
+            ["Matheus & Kauan"] = "/img/artistas-MatheusKauan.png",
+            ["MC Lan"] = "/img/artista-Lan.png",
+            ["Justin Bieber"] = "/img/artista-Justin.png"
+        };
+
+        return artistas
+            .Where(a => imagens.ContainsKey(a.NomeArtista))
+            .Select(a => new CardArtista
+            {
+                Id = a.IdArtista,
+                Nome = a.NomeArtista,
+                Genero = string.IsNullOrWhiteSpace(a.Genero)
+                    ? a.NomeArtista == "Justin Bieber"
+                        ? "Pop"
+                        : "Gênero não informado"
+                    : a.Genero,
+                Foto = imagens[a.NomeArtista]
+            })
+            .ToList();
+    }
 
     // ============================================================
     // MONTAR CARROSSÉIS
@@ -237,38 +239,38 @@ private async Task<List<CardArtista>> BuscarArtistas()
     }
 
     // ============================================================
-// SUGESTÕES DA BARRA DE BUSCA
-// ============================================================
+    // SUGESTÕES DA BARRA DE BUSCA
+    // ============================================================
 
-[HttpGet]
-public async Task<IActionResult> Sugestoes(string? termo)
-{
-    termo = termo?.Trim();
+    [HttpGet]
+    public async Task<IActionResult> Sugestoes(string? termo)
+    {
+        termo = termo?.Trim();
 
-    if (string.IsNullOrEmpty(termo) || termo.Length < 2)
-        return Json(new List<object>());
+        if (string.IsNullOrEmpty(termo) || termo.Length < 2)
+            return Json(new List<object>());
 
-    var resultados = await _context.Musica
-        .AsNoTracking()
-        .Where(m => !m.InativarMusica &&
-            (m.Titulo.Contains(termo) ||
-             (m.ArtistaMusica != null &&
-              m.ArtistaMusica.IdArtistaNavigation.NomeArtista.Contains(termo))))
-        .OrderBy(m => m.Titulo)
-        .Take(6)
-        .Select(m => new
-        {
-            id = m.IdMusica,
-            titulo = m.Titulo,
-            artista = m.ArtistaMusica != null
-                ? m.ArtistaMusica.IdArtistaNavigation.NomeArtista
-                : "Artista não informado",
-            capa = m.CaminhoArquivo
-        })
-        .ToListAsync();
+        var resultados = await _context.Musica
+            .AsNoTracking()
+            .Where(m => !m.InativarMusica &&
+                (m.Titulo.Contains(termo) ||
+                 (m.ArtistaMusica != null &&
+                  m.ArtistaMusica.IdArtistaNavigation.NomeArtista.Contains(termo))))
+            .OrderBy(m => m.Titulo)
+            .Take(6)
+            .Select(m => new
+            {
+                id = m.IdMusica,
+                titulo = m.Titulo,
+                artista = m.ArtistaMusica != null
+                    ? m.ArtistaMusica.IdArtistaNavigation.NomeArtista
+                    : "Artista não informado",
+                capa = m.CaminhoArquivo
+            })
+            .ToListAsync();
 
-    return Json(resultados);
-}
+        return Json(resultados);
+    }
 
     // ============================================================
     // HOME DO VISITANTE
@@ -290,51 +292,6 @@ public async Task<IActionResult> Sugestoes(string? termo)
             UrlCadastro = UrlCadastro
         };
     }
-
-    // ============================================================
-    // LOGIN DE TESTE - SOMENTE DESENVOLVIMENTO
-    // ============================================================
-
-    [HttpGet]
-    public async Task<IActionResult> EntrarTeste()
-    {
-        if (!_env.IsDevelopment())
-            return NotFound();
-
-        var claims = new List<Claim>
-        {
-            new(ClaimTypes.NameIdentifier, "0"),   
-            new(ClaimTypes.Name, "Ana Souza"),
-            new(ClaimTypes.Role, "Ouvinte")
-        };
-
-        var identity = new ClaimsIdentity(
-            claims,
-            CookieAuthenticationDefaults.AuthenticationScheme
-        );
-
-        await HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme,
-            new ClaimsPrincipal(identity)
-        );
-
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> SairTeste()
-    {
-        if (!_env.IsDevelopment())
-            return NotFound();
-
-        await HttpContext.SignOutAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme
-        );
-
-        return RedirectToAction(nameof(Index));
-    }
-
-
 
     // ============================================================
     // ERRO

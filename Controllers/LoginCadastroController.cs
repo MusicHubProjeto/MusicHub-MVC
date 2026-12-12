@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -30,6 +29,7 @@ namespace MusicHubMVC.Controllers
         [HttpGet]
         public IActionResult Index(string painel = "login")
         {
+            
             ViewBag.Painel = painel;
             return View(new LoginCadastroViewModels());
         }
@@ -61,7 +61,7 @@ namespace MusicHubMVC.Controllers
                     return View("Index", new LoginCadastroViewModels{Login = login});
                 }
 
-                var admin = await _context.Administrador.AnyAsync(a => a.IdAdministrador == usuario.IdUsuario);
+                var admin = await _context.Usuario.AnyAsync(a => a.Tipo == "A");
 
                 var role = admin ? "Administrador" : "Ouvinte";
 
@@ -128,6 +128,7 @@ namespace MusicHubMVC.Controllers
                 {
                     Nome = cadastro.Nome.Trim(),
                     Email = email,
+                    Tipo = "O",          // Ouvinte: exigido pelo banco (CK_Usuario_Tipo)
                 };
 
                 usuario.UsuarioOuvinte.Add(new UsuarioOuvinte { Tipo = "O" });
@@ -149,7 +150,10 @@ namespace MusicHubMVC.Controllers
                 return RedirectToAction("Index");
         }
 
-        
+        [HttpGet]
+        public IActionResult AcessoNegado()
+        {
+            return Content("Você não tem permissão para acessar esta página.");
+        }
     }
 }
-

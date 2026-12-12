@@ -20,6 +20,7 @@ public class MusicaLinhaViewModel
     public int IdMusica { get; set; }
     public string Titulo { get; set; } = "";
     public string Artista { get; set; } = "";
+    public string? Capa { get; set; }
 }
 
 public class PlaylistViewModel
