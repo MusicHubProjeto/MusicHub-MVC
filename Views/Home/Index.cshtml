@@ -12,8 +12,8 @@
 <nav class="abas-navegacao" aria-label="Navegação principal">
   <a asp-controller="Home" asp-action="Index" class="aba-item ativo">Início</a>
   <a href="#lancamentos" class="aba-item">Explorar</a>
-  <a asp-controller="Playlists" asp-action="Index" class="aba-item">Playlists</a>
-  <a asp-controller="Favoritas" asp-action="Index" class="aba-item">Favoritas</a>
+  <a asp-controller="Biblioteca" asp-action="Index" class="aba-item">Playlists</a>
+  <a asp-controller="Biblioteca" asp-action="Playlist" class="aba-item">Favoritas</a>
 </nav>
 
 <section class="banner-destaque">
@@ -74,6 +74,3 @@
 {
   <partial name="_CarrosselMusicas" model="carrossel" />
 }
-
-
-

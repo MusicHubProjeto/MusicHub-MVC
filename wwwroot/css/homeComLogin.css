@@ -842,3 +842,13 @@ body.com-aside .rodape {
   .banner-destaque { grid-template-columns: 1fr; }
   .texto-banner, .acao-banner { grid-column: 1; }
 }
+
+body.com-aside {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.com-aside .conteudo-principal {
+  flex: 1;
+}
