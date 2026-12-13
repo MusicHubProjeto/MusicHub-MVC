@@ -35,6 +35,30 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<Usuario>>();
+
+        const string emailAdmin = "admin@musichub.com";
+
+        if (!db.Usuario.Any(u => u.Email == emailAdmin))
+        {
+            var admin = new Usuario { Nome = "Admin", Email = emailAdmin, Tipo = "A" };
+            admin.Senha = hasher.HashPassword(admin, "Admin@123");
+
+            db.Usuario.Add(admin);
+            db.SaveChanges();
+        }
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "Não foi possível criar o admin inicial.");
+    }
+}
+
 
 if (!app.Environment.IsDevelopment())
 {
