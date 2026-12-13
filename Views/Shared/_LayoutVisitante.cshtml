@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="~/css/carrossel.css">
   <link rel="stylesheet" href="~/css/homeVisitante.css">
   <link rel="shortcut icon" href="~/img/Logo1.svg">
+
+  @await RenderSectionAsync("Estilos", required: false)
 </head>
 
 <body class="pagina-visitante sem-player">
@@ -32,7 +34,7 @@
 
       <nav class="links-navegacao">
         <a asp-controller="Home" asp-action="Index" class="ativo">Explorar</a>
-        <a href="#sobre">Sobre nós</a>
+        <a asp-controller="Home" asp-action="SobreNos">Sobre nós</a>
       </nav>
 
       <div class="acoes-navegacao">
@@ -58,7 +60,7 @@
 
       <div class="direita-rodape">
         <nav class="links-rodape">
-          <a href="#sobre">Sobre nós</a>
+          <a asp-controller="Home" asp-action="SobreNos">Sobre nós</a>
           <a href="#privacidade">Privacidade</a>
           <a href="#termos">Termos</a>
           <a href="#ajuda">Ajuda</a>
