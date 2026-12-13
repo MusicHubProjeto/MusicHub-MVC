@@ -27,6 +27,8 @@
     <title>@ViewData["Title"]</title>
 
     <link rel="stylesheet" href="~/CSS/listar-usuario.css" asp-append-version="true" />
+
+    <link rel="shortcut icon" href="~/img/Logo1.svg">
 </head>
 
 <body>
@@ -176,6 +178,17 @@
 
             </section>
 
+            <!-- Mensagens de retorno (exclusão, edição etc.) -->
+            @if (TempData["Sucesso"] != null)
+            {
+                <p style="color: #2ecc71; margin-bottom: 16px; font-weight: 500;">@TempData["Sucesso"]</p>
+            }
+
+            @if (TempData["Erro"] != null)
+            {
+                <p style="color: #ff4d4d; margin-bottom: 16px; font-weight: 500;">@TempData["Erro"]</p>
+            }
+
             <!-- Métricas -->
             <section class="grade-metricas">
 
@@ -211,7 +224,7 @@
 
             </section>
 
-            <!-- Pesquisa e filtros -->
+            <!-- Pesquisa -->
             <form method="get" asp-controller="Usuario" asp-action="Listar" class="barra-ferramentas">
 
                 <div class="campo-pesquisa">
@@ -230,95 +243,135 @@
 
                         @if (statusAtual == "todos")
                         {
-                            <option value="todos" selected>Todos</option>
+                            <option value="todos" selected>Status: Todos</option>
                         }
                         else
                         {
-                            <option value="todos">Todos</option>
+                            <option value="todos">Status: Todos</option>
                         }
 
                         @if (statusAtual == "ativos")
                         {
-                            <option value="ativos" selected>Ativos</option>
+                            <option value="ativos" selected>Status: Ativos</option>
                         }
                         else
                         {
-                            <option value="ativos">Ativos</option>
+                            <option value="ativos">Status: Ativos</option>
                         }
 
                         @if (statusAtual == "inativos")
                         {
-                            <option value="inativos" selected>Inativos</option>
+                            <option value="inativos" selected>Status: Inativos</option>
                         }
                         else
                         {
-                            <option value="inativos">Inativos</option>
+                            <option value="inativos">Status: Inativos</option>
                         }
 
                     </select>
 
                 </div>
 
-                <button type="button" class="botao-filtros">
-                    Filtros
-                </button>
+                
 
             </form>
 
-            <!-- Tabela -->
-            <section class="cartao-tabela">
+            <!-- Tabela de Usuários -->
+            <section class="cartao-tabela tabela-usuarios">
 
-                <table class="table">
+                <div class="cabecalho-tabela">
+                    <span>Nome</span>
+                    <span>E-mail</span>
+                    <span>Cadastro</span>
+                    <span>Status</span>
+                    <span class="alinhar-direita">Ações</span>
+                </div>
 
-                    <thead>
-                        <tr>
-                            <th>Nome</th>
-                            <th>E-mail</th>
-                            <th>Cadastro</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var usuario in Model)
+                    {
+                        <div class="linha-tabela">
 
-                    <tbody>
+                            <!-- Nome -->
+                            <div class="info-usuario-tabela">
+                                <strong>@usuario.Nome</strong>
+                                <span>ID: @usuario.IdUsuario</span>
+                            </div>
 
-                        @if (Model != null && Model.Any())
-                        {
-                            @foreach (var usuario in Model)
-                            {
-                                <tr>
-                                    <td>@usuario.Nome</td>
+                            <!-- E-mail -->
+                            <div class="texto-coluna">@usuario.Email</div>
 
-                                    <td>@usuario.Email</td>
+                            <!-- Data de cadastro -->
+                            <div class="data-cadastro">
+                                @usuario.DataCadastro.ToString("dd/MM/yyyy", ptBR)
+                            </div>
 
-                                    <td>
-                                        @usuario.DataCadastro.ToString("dd/MM/yyyy", ptBR)
-                                    </td>
+                            <!-- Status -->
+                            <div>
+                                @if (usuario.InativarUsuario)
+                                {
+                                    <span class="selo-status inativo">
+                                        <i></i>
+                                        Inativo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="selo-status ativo">
+                                        <i></i>
+                                        Ativo
+                                    </span>
+                                }
+                            </div>
 
-                                    <td>
-                                        @if (usuario.InativarUsuario)
-                                        {
-                                            <span>Inativo</span>
-                                        }
-                                        else
-                                        {
-                                            <span>Ativo</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="4">
-                                    Nenhum usuário encontrado.
-                                </td>
-                            </tr>
-                        }
+                            <!-- Ações: editar e excluir -->
+                            <div class="acoes-linha">
 
-                    </tbody>
+                                <a asp-controller="Usuario" asp-action="Editar" asp-route-id="@usuario.IdUsuario"
+                                   class="botao-acao-tabela" title="Editar" aria-label="Editar @usuario.Nome">
 
-                </table>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.8">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                    </svg>
+
+                                </a>
+
+                                <form method="post" asp-controller="Usuario" asp-action="Excluir"
+                                      asp-route-id="@usuario.IdUsuario"
+                                      style="display: flex; margin: 0;"
+                                      data-mensagem="Excluir o usuário @usuario.Nome? Esta ação não pode ser desfeita."
+                                      onsubmit="return confirm(this.dataset.mensagem);">
+
+                                    <button type="submit" class="botao-acao-tabela remover" title="Excluir"
+                                            aria-label="Excluir @usuario.Nome">
+
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="1.8">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                            <path d="M10 11v6" />
+                                            <path d="M14 11v6" />
+                                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="linha-tabela">
+                        <p>Nenhum usuário encontrado.</p>
+                    </div>
+                }
 
             </section>
 

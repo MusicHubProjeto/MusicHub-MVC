@@ -411,10 +411,10 @@ body.aside-fechado .area-principal {
     letter-spacing: -0.02em;
 }
 
-/* Barra de Pesquisa e Filtros */
+/* Barra de Pesquisa */
 .barra-ferramentas {
     display: grid;
-    grid-template-columns: 1fr 165px 120px;
+    grid-template-columns: 1fr 165px;
     gap: 14px;
     margin-bottom: 20px;
 }
@@ -779,4 +779,31 @@ body.aside-fechado .area-principal {
 
 .paginacao .pagina-numero.ativa {
     pointer-events: none;
+}
+
+/* Tabela de usuários em grid (Nome, E-mail, Cadastro, Status, Ações) */
+.tabela-usuarios .cabecalho-tabela,
+.tabela-usuarios .linha-tabela {
+    grid-template-columns: 1.6fr 2fr 1fr 1fr 90px;
+    gap: 12px;
+}
+
+.tabela-usuarios .texto-coluna {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+    .tabela-usuarios .cabecalho-tabela,
+    .tabela-usuarios .linha-tabela {
+        grid-template-columns: 1.4fr 1.6fr 1fr 80px;
+    }
+
+    .tabela-usuarios .cabecalho-tabela span:nth-child(3),
+    .tabela-usuarios .data-cadastro {
+        display: none;
+    }
 }
