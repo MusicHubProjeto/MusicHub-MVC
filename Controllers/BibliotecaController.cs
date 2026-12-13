@@ -8,7 +8,8 @@ using MusicHubMVC.ViewModels;
 
 namespace MusicHubMVC.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Ouvinte")]
+
 public class BibliotecaController : Controller
 {
     private readonly AppDbContext _context;

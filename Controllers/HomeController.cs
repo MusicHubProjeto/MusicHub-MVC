@@ -13,7 +13,7 @@ namespace MusicHubMVC.Controllers;
 public class HomeController : Controller
 {
     private const string UrlLogin = "/LoginCadastro/Index";
-    private const string UrlCadastro = "/LoginCadastro/Index";
+    private const string UrlCadastro = "/LoginCadastro/Index#cadastro";
 
     private readonly IWebHostEnvironment _env;
     private readonly AppDbContext _context;

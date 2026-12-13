@@ -61,7 +61,7 @@ namespace MusicHubMVC.Controllers
                     return View("Index", new LoginCadastroViewModels{Login = login});
                 }
 
-                var admin = await _context.Usuario.AnyAsync(a => a.Tipo == "A");
+                var admin = usuario.Tipo == "A";
 
                 var role = admin ? "Administrador" : "Ouvinte";
 
