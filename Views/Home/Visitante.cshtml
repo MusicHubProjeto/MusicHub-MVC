@@ -1,0 +1,50 @@
+@model HomeViewModel
+@{
+    // Home do VISITANTE (quem não fez login). Escolhida pelo HomeController.
+    Layout = "_LayoutVisitante";
+    ViewData["Title"] = "Dê play no que move você";
+    ViewData["UrlLogin"] = Model.UrlLogin;
+    ViewData["UrlCadastro"] = Model.UrlCadastro;
+}
+
+<section class="secao-destaque" id="sobre">
+  <div class="imagem-destaque">
+    <img src="~/img/hero-visitante.png" alt="" aria-hidden="true">
+  </div>
+
+  <div class="conteiner grade-destaque">
+    <div class="texto-destaque">
+      <span class="selo-roxo">SEU UNIVERSO, SEU SOM</span>
+      <h1>Dê play no que<br><span class="realce">move você.</span></h1>
+      <p class="subtitulo-destaque">
+        Milhões de músicas. Novas descobertas.<br>Um lugar para chamar de seu.
+      </p>
+
+      <a href="@(Model.UrlCadastro)" class="botao-principal botao-principal--grande">
+        <span>Começar de graça</span> <span class="seta">&rarr;</span>
+      </a>
+      <p class="nota-destaque">Plataforma 100% gratuita. Só você e a música.</p>
+    </div>
+  </div>
+</section>
+
+<div class="conteiner" id="em-alta">
+  @* 1º carrossel de músicas *@
+  <partial name="_CarrosselMusicas" model="Model.Carrosseis[0]" />
+
+  <section class="secao-dashboard">
+    <div class="cabecalho-bloco">
+      <div>
+        <h2 class="titulo-secao">Artistas que você vai querer conhecer</h2>
+        <p class="subtitulo-secao">Novas vozes. Conexões de verdade.</p>
+      </div>
+    </div>
+    <partial name="_CarrosselArtistas" model="Model.Artistas" />
+  </section>
+
+  @* Demais carrosséis (cards menores) *@
+  @foreach (var carrossel in Model.Carrosseis.Skip(1))
+  {
+    <partial name="_CarrosselMusicas" model="carrossel" />
+  }
+</div>

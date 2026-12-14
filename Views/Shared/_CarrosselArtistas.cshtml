@@ -1,0 +1,20 @@
+@model List<CardArtista>
+
+<div class="carrossel carrossel--artistas carrossel--c3">
+  <button type="button" class="carrossel-botao anterior" aria-label="Artistas anteriores">&#10094;</button>
+
+  <div class="carrossel-trilha">
+    @foreach (var a in Model)
+    {
+      <div class="item-artista">
+        <img src="@a.Foto" alt="@a.Nome" class="foto-artista" loading="lazy">
+        <div class="info-artista">
+          <h4>@a.Nome</h4>
+          <p>@a.Genero</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <button type="button" class="carrossel-botao proximo" aria-label="Próximos artistas">&#10095;</button>
+</div>
