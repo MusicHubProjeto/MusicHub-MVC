@@ -14,7 +14,7 @@
 
 **## 📖 Descrição**
 
-Este projeto tem como objetivo desenvolver uma plataforma web para a MusicHub, uma startup de tecnologia e entretenimento que busca aproximar pessoas da música. A solução permite que os usuários descubram músicas, conheçam artistas, criem playlists personalizadas e organizem seus favoritos em um único lugar, enquanto a equipe administrativa mantém o catálogo organizado e atualizado, reduzindo problemas como cadastros duplicados, informações incompletas e processos manuais.
+Este projeto tem como objetivo desenvolver uma plataforma web para a MusicHub, um site de tecnologia e entretenimento que busca aproximar pessoas da música. A solução permite que os usuários descubram músicas, conheçam artistas, criem playlists personalizadas e organizem seus favoritos em um único lugar, enquanto a equipe administrativa mantém o catálogo organizado e atualizado, reduzindo problemas como cadastros duplicados, informações incompletas e processos manuais.
 
 **## 🛠️ Tecnologias Utilizadas**
 
